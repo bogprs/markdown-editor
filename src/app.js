@@ -357,6 +357,15 @@ function goEdit(line) {
   try { ta.setSelectionRange(pos, pos); } catch (e) {}
   show('edit', true);
 }
+// Edit jump: caret on the destination line, header of its section at the top when both fit on screen
+function goEditContext(line) {
+  render();
+  let hl = -1;
+  for (const h of st.headings) if (h.line <= line) hl = h.line; else break;
+  const fits = hl >= 0 && hl < line && withMirror(ch => ch[line].offsetTop + ch[line].offsetHeight - ch[hl].offsetTop <= ta.clientHeight - TOP_GAP - 24);
+  goEdit(line);
+  if (fits) { st.line = hl; edScrollToLine(hl); }
+}
 function goPreview(line) { st.line = line; show('preview', true); }
 
 /* double-tap / double-click detection that works for touch and mouse */
@@ -413,7 +422,7 @@ onDoubleTap(ta, () => setTimeout(() => {
     const id = link[1] || link[2], t = edFindTarget(lines, id);
     if (t < 0) { toast('Label "' + id + '" not found'); return; }
     lastLinkLine.set(id.toLowerCase(), line);
-    goEdit(t);
+    goEditContext(t);
     return;
   }
   // the label itself (also when the tap lands on the closing </a> line below it)
@@ -421,7 +430,7 @@ onDoubleTap(ta, () => setTimeout(() => {
   if (anc) {
     const id = anc[1], from = edFindLinkLines(lines, id), prev = lastLinkLine.get(id.toLowerCase());
     if (!from.length) { toast('No link points to "' + id + '"'); return; }
-    goEdit(from.includes(prev) ? prev : from[0]);
+    goEditContext(from.includes(prev) ? prev : from[0]);
     return;
   }
   if (!isHeader) return;
@@ -453,8 +462,20 @@ function pvFindTarget(id) {
 function pvFindLinks(id) {
   return [...pvBody.querySelectorAll('a[href^="#"]')].filter(a => (hrefId(a.getAttribute('href')) || '').toLowerCase() === id.toLowerCase());
 }
+// the header of the section an element sits in (the element's own block when it is a header)
+function pvHeaderAbove(el) {
+  for (let b = el.closest('.blk'); b; b = b.previousElementSibling) {
+    const h = b.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6');
+    if (h) return h;
+  }
+  return null;
+}
+// scroll so the header above the destination is at the top, as long as the destination still fits on screen
 function pvJumpTo(el) {
-  pv.scrollTop += el.getBoundingClientRect().top - pv.getBoundingClientRect().top - TOP_GAP;
+  const pvTop = pv.getBoundingClientRect().top, r = el.getBoundingClientRect();
+  const h = pvHeaderAbove(el), hTop = h ? h.getBoundingClientRect().top : r.top;
+  const top = h && r.bottom - hTop <= pv.clientHeight - TOP_GAP - 24 ? hTop : r.top;
+  pv.scrollTop += top - pvTop - TOP_GAP;
   pvAnchorTop = pv.scrollTop;
   st.line = pvTopLine();
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');

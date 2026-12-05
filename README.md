@@ -44,6 +44,8 @@ A link such as `[SYS](#01-sys)` – or `[SYS](01-sys)` without the `#` – point
 - **Preview:** tap the link to jump to its label. Labels are shown as small red tags (↩ 01-sys); tap one to jump back to the link you came from.
 - **Edit:** double-tap the link to jump to the label line, and double-tap the label line to jump back.
 
+After each jump the header of that section is at the top of the screen, so you can see where you landed.
+
 Only links that start with a web address scheme (`https:`, `http:`, `mailto:` …) leave the document: web links such as `[Site](https://www.example.com)` open in a new browser tab. Addresses written with backslashes (`https:\\www.example.com`) work too.
 
 ### Starting from scratch
