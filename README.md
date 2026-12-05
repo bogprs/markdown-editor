@@ -83,10 +83,20 @@ npm install
 npm run build      # writes index.html
 ```
 
+### Tests
+
+```
+npm run build
+npm test
+```
+
+The tests open the built `index.html` in Chromium on an emulated Pixel 7 phone and check the views, header jumps, file menu, drafts, recent files and in-document links. They need Playwright with Chromium (`npm i -g playwright && npx playwright install chromium`); screenshots go to `tests/output/`.
+
 `node build.mjs --icons` also redraws the PNG icons from the logo and needs Playwright with Chromium available.
 
 | Path | Purpose |
 |---|---|
 | `src/app.js`, `src/app.css`, `src/template.html` | Application source |
 | `build.mjs` | Builds `index.html` and the icons |
+| `tests/` | Browser tests (`npm test`) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | What makes the page installable and usable offline |

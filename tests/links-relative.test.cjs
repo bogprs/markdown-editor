@@ -1,0 +1,23 @@
+const { chromium, devices, ROOT, FILE_URL, ok, shot } = require('./helpers.cjs');
+const filler = Array.from({ length: 25 }, (_, i) => `Filler ${i} words words words words words words words words words words words.\n`).join('\n');
+const DOC = ['* [SW: Question 1 - alm](faq-sw-alm)', '* [Other file](notes/other.md)', '* [Mail](mailto:a@b.c)', '* [Web](https://www.sample.com)', '![pic](faq-sw-alm)', '', filler, '<a name="faq-sw-alm">', '</a>', '', '## SW FAQ', '', filler].join('\n');
+(async () => { const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['Pixel 7'] }); const p = await ctx.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e))); let popups = 0; ctx.on('page', () => popups++);
+  await p.goto(FILE_URL); await p.locator('#ed').fill(DOC);
+  await p.click('[data-view=preview]'); await p.waitForTimeout(300);
+  const url0 = p.url();
+  await p.locator('#pvBody a', { hasText: 'SW: Question 1' }).tap(); await p.waitForTimeout(400);
+  const top = await p.evaluate(() => { const el = document.querySelector('a[name="faq-sw-alm"]'), pv = document.getElementById('pv'); return Math.round(el.getBoundingClientRect().top - pv.getBoundingClientRect().top); });
+  ok(Math.abs(top - 8) < 3 && popups === 0 && p.url() === url0, 'no-# link jumps to label without opening a page');
+  await p.locator('a[name="faq-sw-alm"]').tap(); await p.waitForTimeout(300);
+  const back = await p.evaluate(() => { const a = document.querySelector('#pvBody a[href="#faq-sw-alm"]'), pv = document.getElementById('pv'); return [pv.scrollTop, Math.round(a.getBoundingClientRect().top - pv.getBoundingClientRect().top)]; }); ok(back[1] >= 0 && back[1] < 30, 'label jumps back to the no-# link ' + back);
+  await p.locator('#pvBody a', { hasText: 'Other file' }).tap(); await p.waitForTimeout(300);
+  ok(popups === 0 && p.url() === url0 && (await p.textContent('#toast')).includes('not found'), 'unknown relative link: message, no navigation');
+  // edit
+  await p.click('[data-view=edit]'); await p.evaluate(() => document.getElementById('ed').scrollTop = 0);
+  const bb = await p.locator('#ed').boundingBox();
+  const dt = async y => { await p.touchscreen.tap(bb.x + 80, bb.y + y); await p.waitForTimeout(90); await p.touchscreen.tap(bb.x + 80, bb.y + y); await p.waitForTimeout(550); };
+  const edLine = () => p.evaluate(() => { const ta = document.getElementById('ed'); return ta.value.slice(0, ta.selectionStart).split('\n').length - 1; });
+  await dt(24); const L = DOC.split('\n').indexOf('<a name="faq-sw-alm">');
+  ok(await edLine() === L, 'edit: double-tap no-# link -> label line');
+  ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join('; ') : '')); await b.close(); })();

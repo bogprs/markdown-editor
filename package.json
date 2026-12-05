@@ -5,7 +5,8 @@
   "description": "Single-file offline Markdown editor / PWA for Android browsers",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node tests/run.cjs"
   },
   "devDependencies": {
     "@highlightjs/cdn-assets": "11.12.0",
