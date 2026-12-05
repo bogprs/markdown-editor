@@ -37,6 +37,15 @@ The top of the screen has three view buttons and a menu:
 
 Switching views with the top buttons also keeps your position in the text.
 
+### Links inside the document
+
+A link such as `[SYS](#01-sys)` points to a label placed elsewhere in the file with `<a name="01-sys"></a>` (or to a header whose name matches, e.g. `#plain-heading` for `## Plain heading`).
+
+- **Preview:** tap the link to jump to its label. Labels are shown as small red tags (↩ 01-sys); tap one to jump back to the link you came from.
+- **Edit:** double-tap the link to jump to the label line, and double-tap the label line to jump back.
+
+Web links such as `[Site](https://www.example.com)` open in a new browser tab. Addresses written with backslashes (`https:\\www.example.com`) work too.
+
 ### Starting from scratch
 
 Choose **New** and start typing. Everything you write is kept as a draft automatically, so closing the browser or the app does not lose it. The draft is there when you come back, until you save it or start another file. A dot on the menu button means there are unsaved changes.

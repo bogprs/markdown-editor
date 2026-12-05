@@ -139,6 +139,10 @@ dialog p { margin: 0 0 18px; }
 .md img, .md video { max-width: 100%; height: auto; }
 .md hr { border: 0; border-top: 2px solid var(--line); margin: 1.5em 0; }
 .md kbd { font: .85em ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: .1em .4em; }
+.md a.anchor-mark { display: inline-block; font-size: .75em; line-height: 1.6; padding: 0 .6em; margin: .2em 0; border: 1px solid var(--link); border-radius: 1em; color: var(--link); text-decoration: none; cursor: pointer; vertical-align: middle; }
+.md a.anchor-mark::before { content: "\21A9\FE0E\00A0"; }
+.md .flash { animation: flash 1.2s ease-out; border-radius: 4px; }
+@keyframes flash { from { background: color-mix(in srgb, var(--accent) 30%, transparent); } to { background: transparent; } }
 .md .math-d { display: block; overflow-x: auto; overflow-y: hidden; text-align: center; padding: 2px 0; }
 .md .mmd { overflow-x: auto; text-align: center; }
 .md .mmd svg { max-width: 100%; height: auto; }
@@ -434,6 +438,9 @@ md.use({ extensions: [
 
 DOMPurify.addHook('afterSanitizeAttributes', n => {
   if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')) {
+    // accept Windows-style web addresses such as https:\\www.example.com
+    const href = n.getAttribute('href');
+    if (/^https?:/i.test(href) && /\\|%5C/i.test(href)) n.setAttribute('href', href.replace(/\\|%5C/gi, '/').replace(/^(https?:)\/*/i, '$1//'));
     n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer');
   }
 });
@@ -475,6 +482,14 @@ function render() {
 }
 
 function enhance(text) {
+  // named anchors (<a name="x"></a> or <a id="x">) become visible markers that lead back to the link
+  for (const a of pvBody.querySelectorAll('a[name]:not([href]), a[id]:not([href])')) {
+    const id = a.getAttribute('name') || a.id;
+    a.classList.add('anchor-mark');
+    a.title = 'Back to the link that points here';
+    if (!a.textContent.trim()) a.textContent = id;
+    a.dataset.anchor = id;
+  }
   // task checkboxes: enable only where they can be mapped back to source lines unambiguously
   const boxes = pvBody.querySelectorAll('input[type="checkbox"]');
   if (boxes.length) {
@@ -658,14 +673,55 @@ function onDoubleTap(el, handler) {
   el.addEventListener('dblclick', fire);
 }
 
-// Edit: double-tap on a header line -> Preview at that header
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const LINK_RE = /\[(?:[^\]\\]|\\.)*\]\(\s*<?#([^)\s>]+)>?[^)]*\)|<a\s[^>]*?href\s*=\s*["']#([^"']+)["'][^>]*>/gi;
+const ANCHOR_RE = /<a\s[^>]*?\b(?:name|id)\s*=\s*["']([^"']+)["'][^>]*>/i;
+
+// line that defines the label: <a name="id">, any id="id", or a header whose slug is id
+function edFindTarget(lines, id) {
+  const re = new RegExp('<[a-z][^>]*\\b(?:name|id)\\s*=\\s*["\']' + reEsc(id) + '["\']', 'i');
+  const i = lines.findIndex(l => re.test(l));
+  if (i >= 0) return i;
+  render();
+  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
+  return h ? h.line : -1;
+}
+function edFindLinkLines(lines, id) {
+  const out = [];
+  lines.forEach((l, i) => { for (const m of l.matchAll(LINK_RE)) if ((m[1] || m[2]).toLowerCase() === id.toLowerCase()) { out.push(i); break; } });
+  return out;
+}
+
+// Edit: double-tap a #link to jump to its label and a label to jump back to the link;
+// double-tap a header line to open Preview at that header
 onDoubleTap(ta, () => setTimeout(() => {
   if (st.view !== 'edit') return;
   const v = ta.value, pos = ta.selectionStart;
   let line = 0; for (let i = v.indexOf('\n'); i >= 0 && i < pos; i = v.indexOf('\n', i + 1)) line++;
   const lines = v.split('\n');
+  const text = lines[line], col = pos - lineStartPos(line);
   const atx = /^ {0,3}#{1,6}(?:\s|$)/, under = /^ {0,3}(?:=+|-+)\s*$/;
-  if (!atx.test(lines[line]) && !under.test(lines[line]) && !under.test(lines[line + 1] || '')) return;
+  const isHeader = atx.test(text) || under.test(text) || under.test(lines[line + 1] || '');
+
+  const links = [...text.matchAll(LINK_RE)];
+  let link = links.find(m => col >= m.index - 1 && col <= m.index + m[0].length + 1);
+  if (!link && !isHeader && links.length) link = links.reduce((a, b) => Math.abs(b.index - col) < Math.abs(a.index - col) ? b : a);
+  if (link) {
+    const id = link[1] || link[2], t = edFindTarget(lines, id);
+    if (t < 0) { toast('Label "' + id + '" not found'); return; }
+    lastLinkLine.set(id.toLowerCase(), line);
+    goEdit(t);
+    return;
+  }
+  // the label itself (also when the tap lands on the closing </a> line below it)
+  const anc = ANCHOR_RE.exec(text) || (/^\s*<\/a>\s*$/i.test(text) && line > 0 ? ANCHOR_RE.exec(lines[line - 1]) : null);
+  if (anc) {
+    const id = anc[1], from = edFindLinkLines(lines, id), prev = lastLinkLine.get(id.toLowerCase());
+    if (!from.length) { toast('No link points to "' + id + '"'); return; }
+    goEdit(from.includes(prev) ? prev : from[0]);
+    return;
+  }
+  if (!isHeader) return;
   render();
   const h = st.headings.find(h => h.line <= line && line < h.line + h.n);
   if (h) goPreview(h.line);
@@ -678,14 +734,50 @@ onDoubleTap(pv, e => {
   if (blk && blk._line !== undefined && pvBody.contains(blk)) goEdit(blk._line);
 });
 
-// Preview: in-page links and task checkboxes
+/* ---------------------------------------------- in-document links / anchors */
+const hrefId = href => { if (!href || href[0] !== '#') return null; try { return decodeURIComponent(href.slice(1)); } catch (e) { return href.slice(1); } };
+const lastLinkFrom = new Map();     // anchor id -> link element (preview) last used to jump there
+const lastLinkLine = new Map();     // anchor id -> source line (edit) of the link last used to jump there
+
+function pvFindTarget(id) {
+  const all = [...pvBody.querySelectorAll('[id], [name]')].filter(el => !el.closest('.mmd, .katex'));
+  const key = el => el.getAttribute('name') || el.id;
+  const el = all.find(el => key(el) === id) || all.find(el => key(el).toLowerCase() === id.toLowerCase());
+  if (el) return el;
+  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
+  return h ? h.el : null;
+}
+function pvFindLinks(id) {
+  return [...pvBody.querySelectorAll('a[href^="#"]')].filter(a => (hrefId(a.getAttribute('href')) || '').toLowerCase() === id.toLowerCase());
+}
+function pvJumpTo(el) {
+  pv.scrollTop += el.getBoundingClientRect().top - pv.getBoundingClientRect().top - TOP_GAP;
+  pvAnchorTop = pv.scrollTop;
+  st.line = pvTopLine();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  saveDraftSoon();
+}
+
+// Preview: a link to #label jumps to the label; tapping the label marker jumps back to the link
 pv.addEventListener('click', e => {
-  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!e.target.closest) return;
+  const mark = e.target.closest('.anchor-mark');
+  if (mark) {
+    e.preventDefault();
+    const id = mark.dataset.anchor;
+    const prev = lastLinkFrom.get(id);
+    const link = prev && pvBody.contains(prev) ? prev : pvFindLinks(id)[0];
+    if (link) pvJumpTo(link); else toast('No link points to "' + id + '"');
+    return;
+  }
+  const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   e.preventDefault();
-  let id; try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (err) { return; }
-  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
-  if (h) { st.line = h.line; pvScrollToLine(h.line); }
+  const id = hrefId(a.getAttribute('href'));
+  const target = id && pvFindTarget(id);
+  if (!target) { toast('Label "' + id + '" not found'); return; }
+  lastLinkFrom.set(target.dataset && target.dataset.anchor || id, a);
+  pvJumpTo(target);
 });
 pv.addEventListener('change', e => {
   const box = e.target;
