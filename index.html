@@ -437,6 +437,11 @@ md.use({ extensions: [
 ] });
 
 DOMPurify.addHook('afterSanitizeAttributes', n => {
+  if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')
+      && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(n.getAttribute('href'))) {
+    // no web address scheme (e.g. "(faq-sw-alm)"): treat it as a label inside this document
+    n.setAttribute('href', '#' + n.getAttribute('href').replace(/^\.?\//, ''));
+  }
   if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')) {
     // accept Windows-style web addresses such as https:\\www.example.com
     const href = n.getAttribute('href');
@@ -674,7 +679,7 @@ function onDoubleTap(el, handler) {
 }
 
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const LINK_RE = /\[(?:[^\]\\]|\\.)*\]\(\s*<?#([^)\s>]+)>?[^)]*\)|<a\s[^>]*?href\s*=\s*["']#([^"']+)["'][^>]*>/gi;
+const LINK_RE = /(?<!!)\[(?:[^\]\\]|\\.)*\]\(\s*<?(?:#|\.?\/)?(?![a-z][a-z0-9+.-]*:|\/)([^)\s>]+)>?[^)]*\)|<a\s[^>]*?href\s*=\s*["']#([^"']+)["'][^>]*>/gi;
 const ANCHOR_RE = /<a\s[^>]*?\b(?:name|id)\s*=\s*["']([^"']+)["'][^>]*>/i;
 
 // line that defines the label: <a name="id">, any id="id", or a header whose slug is id
