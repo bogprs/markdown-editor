@@ -17,6 +17,12 @@ It is meant for reading and editing `.md` files on a phone without an account, a
 
 The editor then sits on your home screen with its own icon, opens full-screen and works without an internet connection.
 
+## Try the demo
+
+[`demo.md`](demo.md) shows every feature in one file, with instructions to try each one: the views and header jumps, formatting, task boxes, links and labels, tables, code, math and diagrams.
+
+To try it on your phone, open [demo.md on GitHub](https://github.com/bogprs/markdown-editor/blob/main/demo.md), tap **Download raw file**, then open it in the editor with ☰ → **Open…**.
+
 ## How it works
 
 The top of the screen has three view buttons and a menu:
@@ -90,7 +96,7 @@ npm run build
 npm test
 ```
 
-The tests open the built `index.html` in Chromium on an emulated Pixel 7 phone and check the views, header jumps, file menu, drafts, recent files and in-document links. They need Playwright with Chromium (`npm i -g playwright && npx playwright install chromium`); screenshots go to `tests/output/`.
+The tests open the built `index.html` in Chromium on an emulated Pixel 7 phone and check the views, header jumps, file menu, drafts, recent files, in-document links and the demo file. They need Playwright with Chromium (`npm i -g playwright && npx playwright install chromium`); screenshots go to `tests/output/`.
 
 `node build.mjs --icons` also redraws the PNG icons from the logo and needs Playwright with Chromium available.
 
@@ -99,4 +105,5 @@ The tests open the built `index.html` in Chromium on an emulated Pixel 7 phone a
 | `src/app.js`, `src/app.css`, `src/template.html` | Application source |
 | `build.mjs` | Builds `index.html` and the icons |
 | `tests/` | Browser tests (`npm test`) |
+| `demo.md` | Demo of all features; `tests/demo.test.cjs` checks that it renders and that all its links work |
 | `manifest.webmanifest`, `sw.js`, `icons/` | What makes the page installable and usable offline |
