@@ -145,6 +145,18 @@ graph LR
   B -->|Read| D[Preview]
   C --> E[Save]
 ```
+
+Use `<br/>` inside a label to break it onto several lines:
+
+```mermaid
+sequenceDiagram
+  participant P as Phone<br/>(editor)
+  participant F as File<br/>(storage or cloud)
+  P->>F: Open…<br/>pick a file
+  F-->>P: Markdown text
+  Note over P: edit,<br/>preview, jump
+  P->>F: Save<br/>same location
+```
  
 ## Quotes, rules and HTML
  

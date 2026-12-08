@@ -28,7 +28,7 @@ const DEMO = fs.readFileSync(path.join(ROOT, 'demo.md'), 'utf8');
   ok(r.table === 1 && r.quote === 1 && r.rule >= 1 && r.kbd === 2, 'table, quote, rule and <kbd>');
   ok(r.highlighted >= 2, 'code blocks are highlighted');
   ok(r.math === 3 && r.mathDisplay >= 1 && r.prices, `math renders (${r.math} formulas), prices left alone`);
-  ok(r.diagram === 1 && r.diagramError === 0, 'mermaid diagram renders');
+  ok(r.diagram === 2 && r.diagramError === 0, `mermaid diagrams render, including <br/> labels (${r.diagram})`);
   ok(r.img === 1, 'inline image loads');
   ok(r.web.includes('https://commonmark.org/') && r.web.includes('https://www.example.com/'), 'web links open in a new tab, backslash address fixed');
   ok(r.labels === 10, `labels shown as tags (${r.labels})`);
