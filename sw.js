@@ -1,9 +1,9 @@
 /* Service worker: offline app shell + receiving files shared to the installed app. */
-const VERSION = 'mded-v10';
+const VERSION = 'mded-v11';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -36,7 +36,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const cached = await cache.match(e.request, { ignoreSearch: true });
-    const fresh = fetch(e.request).then(res => { if (res.ok) cache.put(e.request.url.split('?')[0], res.clone()); return res; }).catch(() => null);
+    // ask the server every time (cheap when unchanged), so the browser's own cache never hands back an old version
+    const fresh = fetch(e.request.url, { cache: 'no-cache' }).then(res => { if (res.ok) cache.put(e.request.url.split('?')[0], res.clone()); return res; }).catch(() => null);
     if (cached) { e.waitUntil(fresh); return cached; }
     return (await fresh) || new Response('Offline', { status: 503 });
   })());
