@@ -61,13 +61,14 @@
 <script>
 %%LIB_PURIFY%%
 </script>
-<script>
-%%JS%%
-</script>
-<!-- Heavy libraries are stored as inert text and only evaluated when a document needs them. -->
+<!-- Heavy libraries are stored as inert text and only evaluated when a document needs them.
+     They come before the app code so they are always parsed by the time the app starts. -->
 <script type="text/plain" id="lib-hljs">%%LIB_HLJS%%</script>
 <script type="text/plain" id="lib-katex">%%LIB_KATEX%%</script>
 <script type="text/plain" id="lib-katex-css">%%LIB_KATEX_CSS%%</script>
 <script type="text/plain" id="lib-mermaid">%%LIB_MERMAID%%</script>
+<script>
+%%JS%%
+</script>
 </body>
 </html>

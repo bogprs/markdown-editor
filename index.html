@@ -299,781 +299,8 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof e==`string`)return t(e,n);var r={}.toString.call(e).slice(8,-1);return r===`Object`&&e.constructor&&(r=e.constructor.name),r===`Map`||r===`Set`?Array.from(e):r===`Arguments`||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)?t(e,n):void 0}}function s(t){var n,r;function i(n,r){try{var o=t[n](r),s=o.value,c=s instanceof e;Promise.resolve(c?s.v:s).then(function(e){if(c){var r=n===`return`&&s.k?n:`next`;if(!s.k||e.done)return i(r,e);e=t[r](e).value}a(!!o.done,e)},function(e){i(`throw`,e)})}catch(e){a(2,e)}}function a(e,t){e===2?n.reject(t):n.resolve({value:t,done:e}),(n=n.next)?i(n.key,n.arg):r=null}this._invoke=function(e,t){return new Promise(function(a,o){var s={key:e,arg:t,resolve:a,reject:o,next:null};r?r=r.next=s:(n=r=s,i(e,t))})},typeof t.return!=`function`&&(this.return=void 0)}s.prototype[typeof Symbol==`function`&&Symbol.asyncIterator||`@@asyncIterator`]=function(){return this},s.prototype.next=function(e){return this._invoke(`next`,e)},s.prototype.throw=function(e){return this._invoke(`throw`,e)},s.prototype.return=function(e){return this._invoke(`return`,e)};let c=Object.entries,l=Object.keys,u=Object.setPrototypeOf,d=Object.isFrozen,f=Object.getPrototypeOf,p=Object.getOwnPropertyDescriptor,m=Object.freeze,h=Object.seal,g=Object.create,ee=typeof Reflect<`u`&&Reflect,te=ee.apply,ne=ee.construct;m||(m=function(e){return e}),h||(h=function(e){return e}),te||(te=function(e,t){var n=[...arguments].slice(2);return e.apply(t,n)}),ne||(ne=function(e){return new e(...[...arguments].slice(1))});let _=D(Array.prototype.forEach),re=D(Array.prototype.lastIndexOf),ie=D(Array.prototype.pop),ae=D(Array.prototype.push),oe=D(Array.prototype.slice),se=D(Array.prototype.splice),v=Array.isArray,ce=O(Set),le=D(Set.prototype.add),ue=D(Set.prototype.has),y=D(String.prototype.toLowerCase),de=D(String.prototype.toString),fe=D(String.prototype.match),pe=D(String.prototype.replace),me=D(String.prototype.indexOf),he=D(String.prototype.trim),b=D(Number.prototype.toString),x=D(Boolean.prototype.toString),ge=typeof BigInt>`u`?null:D(BigInt.prototype.toString),_e=typeof Symbol>`u`?null:D(Symbol.prototype.toString),S=D(Object.prototype.hasOwnProperty),C=D(Object.prototype.toString),w=RegExp.prototype.test,T=function(e,t){return e instanceof RegExp&&(e.lastIndex=0),te(w,e,[t])},E=O(TypeError);function D(e){return function(t){var n=[...arguments].slice(1);return te(e,t,n)}}function O(e){return function(){return ne(e,[...arguments])}}function k(e,t){let n=arguments.length>2&&arguments[2]!==void 0?arguments[2]:y;if(u&&u(e,null),!v(t))return e;let r=t.length;for(;r--;){let i=t[r];if(typeof i==`string`){let e=n(i);e!==i&&(d(t)||(t[r]=e),i=e)}e[i]=!0}return e}function A(e){for(let t=0;t<e.length;t++)S(e,t)||(e[t]=null);return e}function ve(e){let t=g(null);for(let r of c(e)){var n=a(r,2);let i=n[0],o=n[1];S(e,i)&&(t[i]=v(o)?A(o):o&&typeof o==`object`&&o.constructor===Object?ve(o):o)}return t}function ye(e){let t=g(null),n=l(e),r=n.length;for(;r--;)t[n[r]]=e[n[r]];return t}function be(e){switch(typeof e){case`string`:return e;case`number`:return b(e);case`boolean`:return x(e);case`bigint`:return ge?ge(e):`0`;case`symbol`:return _e?_e(e):`Symbol()`;case`undefined`:return C(e);case`function`:case`object`:{if(e===null)return C(e);let t=e,n=j(t,`toString`);if(typeof n==`function`){let e=n(t);return typeof e==`string`?e:C(e)}return C(e)}default:return C(e)}}function j(e,t){for(;e!==null;){let n=p(e,t);if(n){if(n.get)return D(n.get);if(typeof n.value==`function`)return D(n.value)}e=f(e)}function n(){return null}return n}function xe(e,t){for(;e!==null;){let n=p(e,t);if(n)return n.get?D(n.get):null;e=f(e)}return null}function Se(e){if(!e)return!1;try{return T(e,``),!0}catch(e){return!1}}let Ce=m(/* @__PURE__ */ `a.abbr.acronym.address.area.article.aside.audio.b.bdi.bdo.big.blink.blockquote.body.br.button.canvas.caption.center.cite.code.col.colgroup.content.data.datalist.dd.decorator.del.details.dfn.dialog.dir.div.dl.dt.element.em.fieldset.figcaption.figure.font.footer.form.h1.h2.h3.h4.h5.h6.head.header.hgroup.hr.html.i.img.input.ins.kbd.label.legend.li.main.map.mark.marquee.menu.menuitem.meter.nav.nobr.ol.optgroup.option.output.p.picture.pre.progress.q.rp.rt.ruby.s.samp.search.section.select.shadow.slot.small.source.spacer.span.strike.strong.style.sub.summary.sup.table.tbody.td.template.textarea.tfoot.th.thead.time.tr.track.tt.u.ul.var.video.wbr`.split(`.`)),we=m(/* @__PURE__ */ `svg.a.altglyph.altglyphdef.altglyphitem.animatecolor.animatemotion.animatetransform.circle.clippath.defs.desc.ellipse.filter.font.g.glyph.glyphref.hkern.image.line.lineargradient.marker.mask.metadata.mpath.path.pattern.polygon.polyline.radialgradient.rect.stop.style.switch.symbol.text.textpath.title.tref.tspan.view.vkern`.split(`.`)),Te=m([`feBlend`,`feColorMatrix`,`feComponentTransfer`,`feComposite`,`feConvolveMatrix`,`feDiffuseLighting`,`feDisplacementMap`,`feDistantLight`,`feDropShadow`,`feFlood`,`feFuncA`,`feFuncB`,`feFuncG`,`feFuncR`,`feGaussianBlur`,`feImage`,`feMerge`,`feMergeNode`,`feMorphology`,`feOffset`,`fePointLight`,`feSpecularLighting`,`feSpotLight`,`feTile`,`feTurbulence`]),Ee=m([`animate`,`color-profile`,`cursor`,`discard`,`font-face`,`font-face-format`,`font-face-name`,`font-face-src`,`font-face-uri`,`foreignobject`,`hatch`,`hatchpath`,`mesh`,`meshgradient`,`meshpatch`,`meshrow`,`missing-glyph`,`script`,`set`,`solidcolor`,`unknown`,`use`]),De=m(/* @__PURE__ */ `math.menclose.merror.mfenced.mfrac.mglyph.mi.mlabeledtr.mmultiscripts.mn.mo.mover.mpadded.mphantom.mroot.mrow.ms.mspace.msqrt.mstyle.msub.msup.msubsup.mtable.mtd.mtext.mtr.munder.munderover.mprescripts`.split(`.`)),Oe=m([`maction`,`maligngroup`,`malignmark`,`mlongdiv`,`mscarries`,`mscarry`,`msgroup`,`mstack`,`msline`,`msrow`,`semantics`,`annotation`,`annotation-xml`,`mprescripts`,`none`]),ke=m([`#text`]),Ae=m(/* @__PURE__ */ `accept.action.align.alt.autocapitalize.autocomplete.autopictureinpicture.autoplay.background.bgcolor.border.capture.cellpadding.cellspacing.checked.cite.class.clear.color.cols.colspan.command.commandfor.controls.controlslist.coords.crossorigin.datetime.decoding.default.dir.disabled.disablepictureinpicture.disableremoteplayback.download.draggable.enctype.enterkeyhint.exportparts.face.for.headers.height.hidden.high.href.hreflang.id.inert.inputmode.integrity.ismap.kind.label.lang.list.loading.loop.low.max.maxlength.media.method.min.minlength.multiple.muted.name.nonce.noshade.novalidate.nowrap.open.optimum.part.pattern.placeholder.playsinline.popover.popovertarget.popovertargetaction.poster.preload.pubdate.radiogroup.readonly.rel.required.rev.reversed.role.rows.rowspan.spellcheck.scope.selected.shape.size.sizes.slot.span.srclang.start.src.srcset.step.style.summary.tabindex.title.translate.type.usemap.valign.value.width.wrap.xmlns`.split(`.`)),je=m(/* @__PURE__ */ `accent-height.accumulate.additive.alignment-baseline.amplitude.ascent.attributename.attributetype.azimuth.basefrequency.baseline-shift.begin.bias.by.class.clip.clippathunits.clip-path.clip-rule.color.color-interpolation.color-interpolation-filters.color-profile.color-rendering.cx.cy.d.dx.dy.diffuseconstant.direction.display.divisor.dominant-baseline.dur.edgemode.elevation.end.exponent.fill.fill-opacity.fill-rule.filter.filterunits.flood-color.flood-opacity.font-family.font-size.font-size-adjust.font-stretch.font-style.font-variant.font-weight.fx.fy.g1.g2.glyph-name.glyphref.gradientunits.gradienttransform.height.href.id.image-rendering.in.in2.intercept.k.k1.k2.k3.k4.kerning.keypoints.keysplines.keytimes.lang.lengthadjust.letter-spacing.kernelmatrix.kernelunitlength.lighting-color.local.marker-end.marker-mid.marker-start.markerheight.markerunits.markerwidth.maskcontentunits.maskunits.max.mask.mask-type.media.method.mode.min.name.numoctaves.offset.operator.opacity.order.orient.orientation.origin.overflow.paint-order.path.pathlength.patterncontentunits.patterntransform.patternunits.pointer-events.points.preservealpha.preserveaspectratio.primitiveunits.r.rx.ry.radius.refx.refy.repeatcount.repeatdur.restart.result.rotate.scale.seed.shape-rendering.slope.specularconstant.specularexponent.spreadmethod.startoffset.stddeviation.stitchtiles.stop-color.stop-opacity.stroke-dasharray.stroke-dashoffset.stroke-linecap.stroke-linejoin.stroke-miterlimit.stroke-opacity.stroke.stroke-width.style.surfacescale.systemlanguage.tabindex.tablevalues.targetx.targety.transform.transform-origin.text-anchor.text-decoration.text-orientation.text-rendering.textlength.type.u1.u2.unicode.values.vector-effect.viewbox.visibility.version.vert-adv-y.vert-origin-x.vert-origin-y.width.word-spacing.wrap.writing-mode.xchannelselector.ychannelselector.x.x1.x2.xmlns.y.y1.y2.z.zoomandpan`.split(`.`)),Me=m(/* @__PURE__ */ `accent.accentunder.align.bevelled.close.columnalign.columnlines.columnspacing.columnspan.denomalign.depth.dir.display.displaystyle.encoding.fence.frame.height.href.id.largeop.length.linethickness.lquote.lspace.mathbackground.mathcolor.mathsize.mathvariant.maxsize.minsize.movablelimits.notation.numalign.open.rowalign.rowlines.rowspacing.rowspan.rspace.rquote.scriptlevel.scriptminsize.scriptsizemultiplier.selection.separator.separators.stretchy.subscriptshift.supscriptshift.symmetric.voffset.width.xmlns`.split(`.`)),Ne=m([`xlink:href`,`xml:id`,`xlink:title`,`xml:space`,`xmlns:xlink`]),Pe=h(/{{[\w\W]*|^[\w\W]*}}/g),Fe=h(/<%[\w\W]*|^[\w\W]*%>/g),Ie=h(/\${[\w\W]*/g),Le=h(/{{|}}|\${|<%|%>|&lt;%|%&gt;/),Re=h(/^data-[\-\w.\u00B7-\uFFFF]+$/),ze=h(/^aria-[\-\w]+$/),Be=h(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),Ve=h(/^(?:\w+script|data):/i),He=h(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),Ue=h(/^html$/i),We=h(/^[a-z][.\w]*(-[.\w]+)+$/i),Ge=h(/<[/\w!]/g),Ke=h(/<[/\w]/g),qe=h(/<\/no(script|embed|frames)/i),Je=h(/\/>/i),Ye=h(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i),Xe=h(/^[\r\n\t ]+/),M={element:1,text:3,processingInstruction:7,comment:8,document:9,documentFragment:11},Ze=m(k({},[`style`,`script`,`xmp`,`iframe`,`noembed`,`noframes`,`plaintext`,`noscript`])),Qe=function(){return typeof window>`u`?null:window},$e=function(e,t){if(typeof e!=`object`||typeof e.createPolicy!=`function`)return null;let n=null,r=`data-tt-policy-suffix`;t&&t.hasAttribute(r)&&(n=t.getAttribute(r));let i=`dompurify`+(n?`#`+n:``);try{return e.createPolicy(i,{createHTML(e){return e},createScriptURL(e){return e}})}catch(e){return console.warn(`TrustedTypes policy `+i+` could not be created.`),null}},et=function(){return{afterSanitizeAttributes:[],afterSanitizeElements:[],afterSanitizeShadowDOM:[],beforeSanitizeAttributes:[],beforeSanitizeElements:[],beforeSanitizeShadowDOM:[],uponSanitizeAttribute:[],uponSanitizeElement:[],uponSanitizeShadowNode:[]}},N=function(e,t,n,r){return S(e,t)&&v(e[t])?k(r.base?ye(r.base):{},e[t],r.transform):n},tt=function(e,t,n){let r=S(e,t)?e[t]:void 0;return r&&typeof r==`object`?ve(r):n};function nt(){let e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:Qe(),t=e=>nt(e);if(t.version=`3.4.18`,t.removed=[],!e||!e.document||e.document.nodeType!==M.document||!e.Element)return t.isSupported=!1,t;let n=e.document,r=n,i=r.currentScript,a=e.HTMLTemplateElement,o=e.Node,s=e.Element,l=e.NodeFilter,u=e.DOMParser,d=e.trustedTypes,f=s.prototype,p=j(f,`cloneNode`),ee=j(f,`remove`),te=j(f,`removeAttributeNode`),ne=j(f,`nextSibling`),b=j(f,`childNodes`),x=j(f,`parentNode`),ge=j(f,`shadowRoot`),_e=j(f,`attributes`),C=o&&o.prototype?j(o.prototype,`nodeType`):null,w=o&&o.prototype?j(o.prototype,`nodeName`):null,D=o&&o.prototype?j(o.prototype,`ownerDocument`):null,O=function(e){return C?C(e):e.nodeType},A=function(e){return w?w(e):e.nodeName},rt=xe(f,`namespaceURI`),it=function(e){return rt?rt(e):e.namespaceURI};if(typeof a==`function`){let e=n.createElement(`template`);e.content&&e.content.ownerDocument&&(n=e.content.ownerDocument)}let P,F=``,at,ot=!1,st=0,ct=function(){if(st>0)throw E(`A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.`)},lt=function(e){ct(),st++;try{return P.createHTML(e)}finally{st--}},ut=function(e){return P&&Vt?lt(e):e},dt=function(e){ct(),st++;try{return P.createScriptURL(e)}finally{st--}},ft=function(){return ot||(at=$e(d,i),ot=!0),at},pt=n,mt=pt.implementation,ht=pt.createNodeIterator,gt=pt.createDocumentFragment,_t=pt.getElementsByTagName,vt=r.importNode,I=et();t.isSupported=typeof c==`function`&&typeof x==`function`&&mt&&mt.createHTMLDocument!==void 0;let yt=Pe,bt=Fe,xt=Ie,St=Re,Ct=ze,wt=Ve,Tt=He,Et=We,Dt=Be,L=null,Ot=k({},[...Ce,...we,...Te,...De,...ke]),R=null,kt=k({},[...Ae,...je,...Me,...Ne]),z=null,At=null,jt=null,B=Object.seal(g(null,{tagCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},attributeCheck:{writable:!0,configurable:!1,enumerable:!0,value:null}})),Mt=!0,Nt=!0,Pt=!1,Ft=!0,V=!1,H=!0,U=!1,It=!1,Lt=null,Rt=null,zt=!1,W=!1,Bt=!1,Vt=!1,Ht=!0,Ut=!1,Wt=`user-content-`,Gt=!0,Kt=!1,G=null,K=!1,q=null,qt=k({},/* @__PURE__ */ `annotation-xml.audio.colgroup.desc.foreignobject.head.iframe.math.mi.mn.mo.ms.mtext.noembed.noframes.noscript.plaintext.script.selectedcontent.style.svg.template.thead.title.video.xmp`.split(`.`)),Jt=null,Yt=k({},[`audio`,`video`,`img`,`source`,`image`,`track`]),Xt=null,Zt=k({},[`alt`,`class`,`for`,`id`,`label`,`name`,`pattern`,`placeholder`,`role`,`summary`,`title`,`value`,`style`,`xmlns`]),Qt=`http://www.w3.org/1998/Math/MathML`,$t=`http://www.w3.org/2000/svg`,J=`http://www.w3.org/1999/xhtml`,Y=J,en=!1,tn=null,nn=k({},[Qt,$t,J],de),rn=m(k({},[`mi`,`mo`,`mn`,`ms`,`mtext`])),an=null,on=m(k({},[`annotation-xml`])),sn=null,cn=m(g(null)),ln=k({},[`title`,`style`,`font`,`a`,`script`]),un=null,dn=[`application/xhtml+xml`,`text/html`],X=null,fn=null,pn=n.createElement(`form`),mn=function(e){return e instanceof RegExp||e instanceof Function},hn=function(){let e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};e&&typeof e==`object`||(e={}),e=ve(e),un=dn.indexOf(e.PARSER_MEDIA_TYPE)===-1?`text/html`:e.PARSER_MEDIA_TYPE,X=un===`application/xhtml+xml`?de:y,L=N(e,`ALLOWED_TAGS`,Ot,{transform:X}),R=N(e,`ALLOWED_ATTR`,kt,{transform:X}),tn=N(e,`ALLOWED_NAMESPACES`,nn,{transform:de}),Xt=N(e,`ADD_URI_SAFE_ATTR`,Zt,{transform:X,base:Zt}),Jt=N(e,`ADD_DATA_URI_TAGS`,Yt,{transform:X,base:Yt}),q=N(e,`FORBID_CONTENTS`,qt,{transform:X}),At=N(e,`FORBID_TAGS`,g(null),{transform:X}),jt=N(e,`FORBID_ATTR`,g(null),{transform:X}),K=S(e,`USE_PROFILES`)?e.USE_PROFILES&&typeof e.USE_PROFILES==`object`?ve(e.USE_PROFILES):e.USE_PROFILES:!1,Mt=e.ALLOW_ARIA_ATTR!==!1,Nt=e.ALLOW_DATA_ATTR!==!1,Pt=e.ALLOW_UNKNOWN_PROTOCOLS||!1,Ft=e.ALLOW_SELF_CLOSE_IN_ATTR!==!1,V=e.SAFE_FOR_TEMPLATES||!1,H=e.SAFE_FOR_XML!==!1,U=e.WHOLE_DOCUMENT||!1,W=e.RETURN_DOM||!1,Bt=e.RETURN_DOM_FRAGMENT||!1,Vt=e.RETURN_TRUSTED_TYPE||!1,zt=e.FORCE_BODY||!1,Ht=e.SANITIZE_DOM!==!1,Ut=e.SANITIZE_NAMED_PROPS||!1,Gt=e.KEEP_CONTENT!==!1,Kt=e.IN_PLACE||!1,Dt=Se(e.ALLOWED_URI_REGEXP)?e.ALLOWED_URI_REGEXP:Be,Y=typeof e.NAMESPACE==`string`?e.NAMESPACE:J,an=tt(e,`MATHML_TEXT_INTEGRATION_POINTS`,rn),sn=tt(e,`HTML_INTEGRATION_POINTS`,on);let t=tt(e,`CUSTOM_ELEMENT_HANDLING`,cn);if(z=g(null),S(t,`tagNameCheck`)&&mn(t.tagNameCheck)&&(z.tagNameCheck=t.tagNameCheck),S(t,`attributeNameCheck`)&&mn(t.attributeNameCheck)&&(z.attributeNameCheck=t.attributeNameCheck),S(t,`allowCustomizedBuiltInElements`)&&typeof t.allowCustomizedBuiltInElements==`boolean`&&(z.allowCustomizedBuiltInElements=t.allowCustomizedBuiltInElements),h(z),V&&(Nt=!1),Bt&&(W=!0),K&&((S(e,`ALLOWED_TAGS`)||S(e,`ALLOWED_ATTR`))&&typeof console<`u`&&typeof console.warn==`function`&&console.warn(`DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together.`),L=k({},ke),R=g(null),K.html===!0&&(k(L,Ce),k(R,Ae)),K.svg===!0&&(k(L,we),k(R,je),k(R,Ne)),K.svgFilters===!0&&(k(L,Te),k(R,je),k(R,Ne)),K.mathMl===!0&&(k(L,De),k(R,Me),k(R,Ne))),B.tagCheck=null,B.attributeCheck=null,S(e,`ADD_TAGS`)&&(typeof e.ADD_TAGS==`function`?B.tagCheck=e.ADD_TAGS:v(e.ADD_TAGS)&&(L===Ot&&(L=ye(L)),k(L,e.ADD_TAGS,X))),S(e,`ADD_ATTR`)&&(typeof e.ADD_ATTR==`function`?B.attributeCheck=e.ADD_ATTR:v(e.ADD_ATTR)&&(R===kt&&(R=ye(R)),k(R,e.ADD_ATTR,X))),S(e,`ADD_FORBID_CONTENTS`)&&v(e.ADD_FORBID_CONTENTS)&&(q===qt&&(q=ye(q)),k(q,e.ADD_FORBID_CONTENTS,X)),Gt&&(L[`#text`]=!0),U&&k(L,[`html`,`head`,`body`]),L.table&&(L.tbody=!0,delete At.tbody),e.TRUSTED_TYPES_POLICY){if(typeof e.TRUSTED_TYPES_POLICY.createHTML!=`function`)throw E(`TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.`);if(typeof e.TRUSTED_TYPES_POLICY.createScriptURL!=`function`)throw E(`TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.`);let t=P;P=e.TRUSTED_TYPES_POLICY;try{F=lt(``)}catch(e){throw P=t,e}}else e.TRUSTED_TYPES_POLICY===null?(P=void 0,F=``):(P===void 0&&(P=ft()),P&&typeof F==`string`&&(F=lt(``)));fn=m(e)},gn=k({},[...we,...Te,...Ee]),_n=k({},[...De,...Oe]),vn=function(e,t,n){return t===J?e===`svg`:t===Qt?e===`svg`&&(n===`annotation-xml`||an[n]):!!gn[e]},yn=function(e,t,n){return t===J?e===`math`:t===$t?e===`math`&&sn[n]:!!_n[e]},bn=function(e,t,n){return t===$t&&!sn[n]||t===Qt&&!an[n]?!1:!_n[e]&&(ln[e]||!gn[e])},xn=function(e){let t=it(e),n=y(A(e)),r=x(e),i=Y,a=`template`;return r&&O(r)===M.element&&(i=it(r),a=y(A(r))),tn[t]?t===$t?vn(n,i,a):t===Qt?yn(n,i,a):t===J?bn(n,i,a):un===`application/xhtml+xml`:!1},Z=function(e){ae(t.removed,{element:e});try{x(e).removeChild(e)}catch(t){if(ee(e),!x(e))throw E(`a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place`)}},Sn=function(e,t,n){try{te(e,t)}catch(t){try{e.removeAttribute(n)}catch(e){}}},Cn=function(e){Dn(e);let t=b(e);t&&_(oe(t),e=>{try{ee(e)}catch(e){}}),O(e)===M.element&&Tn(e,!1)},wn=function(e,n,r){if(!r)try{r=n.getAttributeNode(e)}catch(e){r=null}if(ae(t.removed,{attribute:r||null,from:n}),r)Sn(n,r,e);else try{n.removeAttribute(e)}catch(e){}if(e===`is`){if(W||Bt)try{Z(n)}catch(e){}else try{n.setAttribute(e,``)}catch(e){}}},Tn=function(e,t){let n=_e(e);if(n)for(let r=n.length-1;r>=0;--r){let i=n[r],a=i&&i.name;typeof a==`string`&&!(t&&R[X(a)])&&Sn(e,i,a)}},En=function(e,t){let n=arguments.length>2&&arguments[2]!==void 0&&arguments[2],r=[e];for(;r.length>0;){let e=r.pop();if(t(e)===!1)continue;if(n&&O(e)===M.element){let t=ge(e);Un(t)&&r.push(t)}let i=b(e);if(i)for(let e=i.length-1;e>=0;--e)r.push(i[e])}},Dn=function(e){En(e,e=>{O(e)===M.element&&Tn(e,!0)})},On=function(e){let t=[];return En(e,e=>{t.push(e)},!0),t},kn=function(e,t){let n=ce();_(On(e),e=>{O(e)===M.element&&le(n,e)}),_(t,e=>{O(e)===M.element&&!ue(n,e)&&Tn(e,!0)})},An=function(e,n){let r=!1;return _(t.removed,t=>{t.element&&(r=r||t.element===e,Dn(t.element))}),kn(e,n),r},jn=function(e,t){let n=G,r=null,i=()=>(r||(r=ce(),_(t,e=>{le(r,e)})),r);for(let t=0;;t++){let r=On(e),a=[e],o=!1;if(_(r,e=>{O(e)===M.documentFragment?ae(a,e):!o&&!ue(n,e)&&(o=ue(i(),e))}),!o)return;if(t>=8)throw E(`the tree kept changing during in-place sanitization; refusing to return it`);_(a,(t,n)=>{Mn(t,n>0,e,i())})}},Mn=function(e,t,n,r){let i=Ln(e),a;for(;a=i.nextNode();)ue(r,a)&&!ue(G,a)&&(t&&Q(I.uponSanitizeShadowNode,a,null),rr(a,n))},Nn=function(e){G&&le(G,e)},Pn=function(e,t){return H?e===`patchsrc`||e===`for`&&t!==`label`&&t!==`output`:!1},Fn=function(e){H&&En(e,e=>{let t=O(e);if(t===M.processingInstruction||t===M.comment&&T(Ke,e.data)){try{ee(e)}catch(e){}return!1}if(t===M.element){let t=e,n=X(A(e));try{t.hasAttribute&&t.hasAttribute(`patchsrc`)&&t.removeAttribute(`patchsrc`),t.hasAttribute&&t.hasAttribute(`for`)&&Pn(`for`,n)&&t.removeAttribute(`for`)}catch(e){}}return!0})},In=function(e){let t=null,r=null;if(zt)e=`<remove></remove>`+e;else{let t=fe(e,Xe);r=t&&t[0]}un===`application/xhtml+xml`&&Y===J&&(e=`<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>`+e+`</body></html>`);let i=P?lt(e):e;if(Y===J)try{t=new u().parseFromString(i,un)}catch(e){}if(!t||!t.documentElement){t=mt.createDocument(Y,`template`,null);try{t.documentElement.innerHTML=en?F:i}catch(e){}}let a=t.body||t.documentElement;return e&&r&&a.insertBefore(n.createTextNode(r),a.childNodes[0]||null),Y===J?_t.call(t,U?`html`:`body`)[0]:U?t.documentElement:a},Ln=function(e){let t=arguments.length>1&&arguments[1]!==void 0&&arguments[1],n=D?D(e):e.ownerDocument;return ht.call(n||e,e,(t?0:l.SHOW_ELEMENT)|l.SHOW_COMMENT|l.SHOW_TEXT|l.SHOW_PROCESSING_INSTRUCTION|l.SHOW_CDATA_SECTION,null)},Rn=function(e){return e=pe(e,yt,` `),e=pe(e,bt,` `),e=pe(e,xt,` `),e},zn=function(e){var t;Bn(e);let n=(t=e.querySelectorAll)==null?void 0:t.call(e,`template`);n&&_(n,e=>{Un(e.content)&&zn(e.content)})},Bn=function(e){e.normalize();let t=Ln(e,!0),n=t.nextNode();for(;n;)n.data=Rn(n.data),n=t.nextNode()},Vn=function(e){let t=w?w(e):null;return typeof t!=`string`||X(t)!==`form`?!1:typeof e.nodeName!=`string`||typeof e.textContent!=`string`||typeof e.removeChild!=`function`||e.attributes!==_e(e)||typeof e.removeAttribute!=`function`||typeof e.removeAttributeNode!=`function`||typeof e.getAttributeNode!=`function`||typeof e.setAttribute!=`function`||typeof e.namespaceURI!=`string`||typeof e.insertBefore!=`function`||typeof e.hasChildNodes!=`function`||e.nodeType!==C(e)||e.childNodes!==b(e)},Hn=function(e){if(!C||typeof e!=`object`||!e)return null;try{let t=C(e);return typeof t==`number`?t:null}catch(e){return null}},Un=function(e){return Hn(e)===M.documentFragment},Wn=function(e){return Hn(e)!==null};function Q(e,n,r){e.length!==0&&_(e,e=>{e.call(t,n,r,fn)})}let Gn=function(e,t,n){return!!(H&&n===M.element&&e.hasChildNodes()&&!Wn(e.firstElementChild)&&T(Ge,e.textContent)&&T(Ge,e.innerHTML)||H&&Ze[t]&&n===M.element&&it(e)===J&&(Wn(e.firstElementChild)||typeof e.textContent==`string`&&T(Ge,e.textContent))||n===M.processingInstruction||H&&n===M.comment&&T(Ke,e.data))},Kn=function(e,t){return e instanceof RegExp?T(e,t):e instanceof Function&&!!e(t,...[...arguments].slice(2))},qn=function(e,t,n){if(!At[t]&&Qn(t)&&Kn(z.tagNameCheck,t))return!1;if(Gt&&!q[t]&&!q[y(t)]){let t=x(e),r=b(e);if(r&&t){let i=r.length;for(let a=i-1;a>=0;--a){let i=e===n?p(r[a],!0):r[a];t.insertBefore(i,ne(e))}}}return Z(e),!0},Jn=function(e,t,n,r){return e.length===0?t:t===n||t===r?ye(t):t},$=function(e,t){return e===t||x(e)!==null?!1:(Kt&&Dn(e),!0)},Yn=function(e,n){if(Nn(e),Q(I.beforeSanitizeElements,e,null),$(e,n))return!0;if(Vn(e))return Z(e),!0;let r=X(A(e)),i=O(e);if(L=Jn(I.uponSanitizeElement,L,Ot,Lt),Q(I.uponSanitizeElement,e,{tagName:r,allowedTags:L}),$(e,n))return!0;if(Gn(e,r,i))return Z(e),!0;if(At[r]||!(B.tagCheck instanceof Function&&B.tagCheck(r))&&!L[r]){let t=qn(e,r,n);return t===!1&&(Q(I.afterSanitizeElements,e,null),$(e,n))?!0:t}if(i===M.element&&!xn(e)||(r===`noscript`||r===`noembed`||r===`noframes`)&&T(qe,e.innerHTML))return Z(e),!0;if(V&&i===M.text){let n=e.textContent,r=Rn(n);n!==r&&(ae(t.removed,{element:e.cloneNode()}),e.textContent=r)}return Q(I.afterSanitizeElements,e,null),$(e,n)},Xn=function(e,t,r){if(jt[t]||Pn(t,e)||Ht&&(t===`id`||t===`name`)&&(r in n||r in pn))return!1;let i=R[t]||B.attributeCheck instanceof Function&&B.attributeCheck(t,e);if(Nt&&T(St,t)||Mt&&T(Ct,t))return!0;if(!i)return Qn(e)&&Kn(z.tagNameCheck,e)&&Kn(z.attributeNameCheck,t,e)||t===`is`&&z.allowCustomizedBuiltInElements&&Kn(z.tagNameCheck,r);if(Xt[t])return!0;let a=pe(r,Tt,``);return T(Dt,a)||(t===`src`||t===`xlink:href`||t===`href`)&&e!==`script`&&me(r,`data:`)===0&&Jt[e]||Pt&&!T(wt,a)?!0:!r},Zn=k({},[`annotation-xml`,`color-profile`,`font-face`,`font-face-format`,`font-face-name`,`font-face-src`,`font-face-uri`,`missing-glyph`]),Qn=function(e){return!Zn[y(e)]&&T(Et,e)},$n=function(e,t,n,r){if(P&&typeof d==`object`&&typeof d.getAttributeType==`function`&&!n)switch(d.getAttributeType(e,t)){case`TrustedHTML`:return lt(r);case`TrustedScriptURL`:return dt(r)}return r},er=function(e,t,n,r){try{return n?e.setAttributeNS(n,t,r):e.setAttribute(t,r),!Vn(e)||(Z(e),!1)}catch(n){return wn(t,e),!1}},tr=function(e,t){return H&&T(Ye,t)?!0:y(e)===`attributename`&&me(t,`href`)!==-1},nr=function(e,n){if(Q(I.beforeSanitizeAttributes,e,null),$(e,n))return;let r=e.attributes;if(!r||Vn(e))return;R=Jn(I.uponSanitizeAttribute,R,kt,Rt);let i={attrName:``,attrValue:``,keepAttr:!0,allowedAttributes:R,forceKeepAttr:void 0},a=r.length,o=X(A(e));for(;a--;){let n=r[a],s=n.name,c=n.namespaceURI,l=n.value,u=X(s),d=l,f=s===`value`?d:he(d),p=!1;i.attrName=u,i.attrValue=f,i.keepAttr=!0,i.forceKeepAttr=void 0,Q(I.uponSanitizeAttribute,e,i),f=i.attrValue,Ut&&(u===`id`||u===`name`)&&me(f,Wt)!==0&&(wn(s,e,n),f=Wt+f,p=!0),tr(s,f)?wn(s,e,n):i.forceKeepAttr||(i.keepAttr?!Ft&&T(Je,f)?wn(s,e,n):(V&&(f=Rn(f)),Xn(o,u,f)?(f=$n(o,u,c,f),f!==d&&er(e,s,c,f)&&p&&ie(t.removed)):wn(s,e,n)):wn(s,e,n))}Q(I.afterSanitizeAttributes,e,null),$(e,n)},rr=function(e,t){Yn(e,t),nr(e,t),Un(e.content)&&ir(e.content)},ir=function(e){let t=null,n=Ln(e);for(Q(I.beforeSanitizeShadowDOM,e,null);t=n.nextNode();)if(Q(I.uponSanitizeShadowNode,t,null),rr(t,e),O(t)===M.element){let e=ge(t);Un(e)&&(ar(e),ir(e))}V&&Bn(e),Q(I.afterSanitizeShadowDOM,e,null)},ar=function(e){let t=[{node:e,shadow:null}];for(;t.length>0;){let e=t.pop();if(e.shadow){ir(e.shadow);continue}let n=e.node,r=O(n)===M.element,i=b(n);if(i)for(let e=i.length-1;e>=0;--e)t.push({node:i[e],shadow:null});if(r){let e=w?w(n):null;if(typeof e==`string`&&X(e)===`template`){let e=n.content;Un(e)&&t.push({node:e,shadow:null})}}if(r){let e=ge(n);Un(e)&&t.push({node:null,shadow:e},{node:e,shadow:null})}}};return t.sanitize=function(e){let n=arguments.length>1&&arguments[1]!==void 0?arguments[1]:{},i=null,a=null,o=null,s=null;if(en=!e,en&&(e=`\x3C!-->`),typeof e!=`string`&&!Wn(e)&&(e=be(e),typeof e!=`string`))throw E(`dirty is not a string, aborting`);if(!t.isSupported)return e;It?(L=Lt,R=Rt):hn(n),t.removed=[];let c=Kt&&typeof e!=`string`&&Wn(e),l=[],u=G;if(c){Fn(e);let t=A(e);if(typeof t==`string`){let n=X(t);if(!L[n]||At[n])throw Cn(e),E(`root node is forbidden and cannot be sanitized in-place`)}if(Vn(e))throw Cn(e),E(`root node is clobbered and cannot be sanitized in-place`);l=On(e),G=ce()}else if(Wn(e))i=In(`\x3C!---->`),a=i.ownerDocument.importNode(e,!0),a.nodeType===M.element&&a.nodeName===`BODY`||a.nodeName===`HTML`?i=a:i.appendChild(a),ar(i);else{if(!W&&!V&&!U&&e.indexOf(`<`)===-1)return ut(e);if(i=In(e),!i)return W?null:Vt?F:``}i&&zt&&Z(i.firstChild);let d=c?e:i;try{c&&ar(e);let t=Ln(d);for(;o=t.nextNode();)rr(o,d);c&&jn(e,l)}catch(t){throw c&&(Cn(e),An(e,l)),t}finally{G=u}if(c){if(An(e,l))throw E(`a node selected for removal could not be safely returned; refusing to sanitize in place`);return V&&zn(e),e}if(W){if(V&&zn(i),Bt)for(s=gt.call(i.ownerDocument);i.firstChild;)s.appendChild(i.firstChild);else s=i;return(R.shadowroot||R.shadowrootmode)&&(s=vt.call(r,s,!0)),s}let f=()=>U?i.outerHTML:i.innerHTML,p=f();return V&&T(Le,p)&&(Bn(i),p=f()),U&&L[`!doctype`]&&i.ownerDocument&&i.ownerDocument.doctype&&i.ownerDocument.doctype.name&&T(Ue,i.ownerDocument.doctype.name)&&(p=`<!DOCTYPE `+i.ownerDocument.doctype.name+`>
 `+p),ut(p)},t.setConfig=function(){let e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};hn(e),It=!0,Lt=L,Rt=R},t.clearConfig=function(){fn=null,It=!1,Lt=null,Rt=null,P=at,F=``},t.isValidAttribute=function(e,t,n){fn||hn({});let r=X(e),i=X(t);return typeof n==`string`&&(tr(t,n)||!Ft&&T(Je,n))?!1:Xn(r,i,n)},t.addHook=function(e,t){typeof t==`function`&&S(I,e)&&ae(I[e],t)},t.removeHook=function(e,t){if(S(I,e)){if(t!==void 0){let n=re(I[e],t);return n===-1?void 0:se(I[e],n,1)[0]}return ie(I[e])}},t.removeHooks=function(e){S(I,e)&&(I[e]=[])},t.removeAllHooks=function(){I=et()},t}return nt()});
 </script>
-<script>
-(() => {
-'use strict';
-
-const $ = id => document.getElementById(id);
-const ta = $('ed'), pv = $('pv'), pvBody = $('pvBody'), tocEl = $('toc'), mirror = $('mirror');
-const menu = $('menu'), scrim = $('scrim'), menuBtn = $('menuBtn');
-const DRAFT_KEY = 'mded.draft.v1';
-const RECENT_KEY = 'mded.recent.v1';
-const DEFAULT_NAME = 'untitled.md';
-const TOP_GAP = 8;            // px kept above the line that is aligned to the top of a view
-const TASK_RE = /^([\s>]*(?:[-*+]|\d+[.)])\s+)\[( |x|X)\]/;
-
-const st = {
-  name: DEFAULT_NAME, dirty: false, handle: null, view: 'edit',
-  line: 0,              // source line currently aligned to the top of the views
-  rendered: null,       // text the preview DOM was built from
-  headings: [],         // {level, text, line, n, el}
-};
-
-/* ------------------------------------------------------------------ utils */
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const isAbort = e => e && (e.name === 'AbortError' || e.name === 'NotAllowedError' && /abort|cancel/i.test(e.message || ''));
-
-let toastTimer;
-function toast(msg, ms = 2600) {
-  const t = $('toast');
-  t.textContent = msg; t.classList.add('on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), ms);
-}
-
-function confirmDiscard(what) {
-  if (!st.dirty || !ta.value.trim()) return Promise.resolve(true);
-  const dlg = $('dlg');
-  $('dlgText').textContent = `"${st.name}" has unsaved changes. Discard them and ${what}?`;
-  if (!dlg.showModal) return Promise.resolve(confirm($('dlgText').textContent));
-  return new Promise(res => {
-    const done = v => { dlg.close(); $('dlgOk').onclick = $('dlgCancel').onclick = dlg.oncancel = null; res(v); };
-    $('dlgOk').onclick = () => done(true);
-    $('dlgCancel').onclick = () => done(false);
-    dlg.oncancel = e => { e.preventDefault(); done(false); };
-    dlg.showModal();
-  });
-}
-
-/* tiny key/value store in IndexedDB – used to remember the file handle between launches */
-function idbOpen() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open('mded', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('kv');
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
-}
-async function idbSet(key, val) {
-  try {
-    const db = await idbOpen();
-    await new Promise((res, rej) => {
-      const tx = db.transaction('kv', 'readwrite');
-      if (val == null) tx.objectStore('kv').delete(key); else tx.objectStore('kv').put(val, key);
-      tx.oncomplete = res; tx.onerror = tx.onabort = () => rej(tx.error);
-    });
-    db.close();
-  } catch (e) { /* storage unavailable (e.g. opened as a local file) */ }
-}
-async function idbGet(key) {
-  try {
-    const db = await idbOpen();
-    const v = await new Promise((res, rej) => {
-      const rq = db.transaction('kv').objectStore('kv').get(key);
-      rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
-    });
-    db.close(); return v;
-  } catch (e) { return undefined; }
-}
-
-/* ------------------------------------------------------------------ draft */
-let draftTimer, draftWarned = false;
-function saveDraft() {
-  clearTimeout(draftTimer); draftTimer = 0;
-  try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({
-      text: ta.value, name: st.name, dirty: st.dirty, view: st.view, line: st.line,
-      edScroll: ta.scrollTop, sel: ta.selectionStart, hasHandle: !!st.handle,
-    }));
-  } catch (e) {
-    if (!draftWarned) { draftWarned = true; toast('Draft autosave is not available here – save your file manually'); }
-  }
-}
-function saveDraftSoon() { if (!draftTimer) draftTimer = setTimeout(saveDraft, 400); }
-function loadDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return null; } }
-
-function updateUi() {
-  document.title = (st.dirty ? '• ' : '') + st.name + ' – Markdown Editor';
-  $('fileName').textContent = st.name;
-  $('fileState').textContent = st.dirty ? 'Unsaved changes (draft kept automatically)' : (st.handle ? 'Saved' : 'No changes');
-  $('dirtyDot').hidden = !st.dirty;
-}
-function setDirty(d) { st.dirty = d; updateUi(); saveDraftSoon(); }
-
-/* ------------------------------------------------------------ lazy libs */
-const libs = {};
-function loadLib(id) {
-  if (id in libs) return libs[id];
-  const el = $(id);
-  try { (0, eval)(el.textContent); libs[id] = true; el.remove(); }
-  catch (e) { console.error('Failed to load ' + id, e); libs[id] = false; }
-  return libs[id];
-}
-function loadKatex() {
-  if (!loadLib('lib-katex')) return false;
-  const css = $('lib-katex-css');
-  if (css) { const s = document.createElement('style'); s.textContent = css.textContent; document.head.appendChild(s); css.remove(); }
-  return true;
-}
-
-/* -------------------------------------------------------------- markdown */
-const md = new marked.Marked({ gfm: true });
-md.use({ extensions: [
-  { name: 'mathBlock', level: 'block',
-    start(src) { const m = /(?:^|\n) {0,3}\$\$/.exec(src); return m ? m.index + (m[0][0] === '\n' ? 1 : 0) : undefined; },
-    tokenizer(src) {
-      const m = /^ {0,3}\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/.exec(src);
-      if (m) return { type: 'mathBlock', raw: m[0], text: m[1].trim() };
-    },
-    renderer(t) { return `<div class="math math-d"><code>${esc(t.text)}</code></div>\n`; } },
-  { name: 'mathInline', level: 'inline',
-    start(src) { const i = src.indexOf('$'); return i < 0 ? undefined : i; },
-    tokenizer(src) {
-      let m = /^\$\$([^$\n]+?)\$\$/.exec(src);
-      if (m) return { type: 'mathInline', raw: m[0], text: m[1].trim(), display: true };
-      m = /^\$(?!\s)((?:\\.|[^\\$\n])+?)(?<!\s)\$(?!\d)/.exec(src);
-      if (m) return { type: 'mathInline', raw: m[0], text: m[1] };
-    },
-    renderer(t) { return `<span class="math${t.display ? ' math-d' : ''}"><code>${esc(t.text)}</code></span>`; } },
-] });
-
-DOMPurify.addHook('afterSanitizeAttributes', n => {
-  if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')
-      && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(n.getAttribute('href'))) {
-    // no web address scheme (e.g. "(faq-sw-alm)"): treat it as a label inside this document
-    n.setAttribute('href', '#' + n.getAttribute('href').replace(/^\.?\//, ''));
-  }
-  if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')) {
-    // accept Windows-style web addresses such as https:\\www.example.com
-    const href = n.getAttribute('href');
-    if (/^https?:/i.test(href) && /\\|%5C/i.test(href)) n.setAttribute('href', href.replace(/\\|%5C/gi, '/').replace(/^(https?:)\/*/i, '$1//'));
-    n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer');
-  }
-});
-
-const slug = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
-const mermaidCache = new Map();
-let mermaidSeq = 0, pvAnchorTop = -1;
-
-function render() {
-  const text = ta.value;
-  if (st.rendered === text) return;
-  st.rendered = text; st.headings = [];
-  const frag = document.createDocumentFragment();
-  let tokens;
-  try { tokens = md.lexer(text); } catch (e) { console.error(e); tokens = [{ type: 'code', raw: text, text }]; }
-  let line = 0;
-  for (const t of tokens) {
-    const raw = t.raw || '';
-    if (t.type !== 'space' && t.type !== 'def') {
-      const one = [t]; one.links = tokens.links;
-      let html;
-      try { html = md.parser(one); } catch (e) { html = `<pre>${esc(raw)}</pre>`; }
-      const d = document.createElement('div');
-      d.className = 'blk';
-      d._line = line;
-      d._n = raw.replace(/\n+$/, '').split('\n').length;
-      d.appendChild(DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true }));
-      if (t.type === 'heading') st.headings.push({ level: t.depth, text: d.textContent.trim(), line, n: d._n, el: d });
-      frag.appendChild(d);
-    }
-    line += (raw.match(/\n/g) || []).length;
-  }
-  if (!frag.childNodes.length) {
-    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Nothing to preview yet. Write something in Edit.';
-    frag.appendChild(p);
-  }
-  pvBody.replaceChildren(frag);
-  enhance(text);
-}
-
-function enhance(text) {
-  // named anchors (<a name="x"></a> or <a id="x">) become visible markers that lead back to the link
-  for (const a of pvBody.querySelectorAll('a[name]:not([href]), a[id]:not([href])')) {
-    const id = a.getAttribute('name') || a.id;
-    a.classList.add('anchor-mark');
-    a.title = 'Back to the link that points here';
-    if (!a.textContent.trim()) a.textContent = id;
-    a.dataset.anchor = id;
-  }
-  // task checkboxes: enable only where they can be mapped back to source lines unambiguously
-  const boxes = pvBody.querySelectorAll('input[type="checkbox"]');
-  if (boxes.length) {
-    const lines = text.split('\n');
-    for (const blk of pvBody.children) {
-      const bs = blk.querySelectorAll('input[type="checkbox"]');
-      if (!bs.length) continue;
-      let count = 0;
-      for (let i = blk._line; i < blk._line + blk._n; i++) if (TASK_RE.test(lines[i] || '')) count++;
-      if (count === bs.length) bs.forEach((b, k) => { b.disabled = false; b._k = k; });
-    }
-  }
-  // code highlighting + mermaid placeholders
-  const diagrams = [];
-  for (const code of pvBody.querySelectorAll('pre > code')) {
-    const lang = (/(?:^|\s)language-(\S+)/.exec(code.className) || [])[1];
-    if (!lang) continue;
-    if (lang === 'mermaid') {
-      const box = document.createElement('div');
-      box.className = 'mmd'; box._src = code.textContent;
-      const cached = mermaidCache.get(box._src);
-      if (cached) box.innerHTML = cached; else { box.classList.add('wait'); box.textContent = 'Rendering diagram…'; diagrams.push(box); }
-      code.parentNode.replaceWith(box);
-    } else if (loadLib('lib-hljs') && self.hljs && hljs.getLanguage(lang)) {
-      try { code.innerHTML = hljs.highlight(code.textContent, { language: lang, ignoreIllegals: true }).value; code.classList.add('hljs'); } catch (e) {}
-    }
-  }
-  // math
-  const maths = pvBody.querySelectorAll('.math');
-  if (maths.length && loadKatex() && self.katex) {
-    for (const el of maths) {
-      try { katex.render(el.textContent, el, { displayMode: el.classList.contains('math-d'), throwOnError: false }); } catch (e) {}
-    }
-  }
-  if (diagrams.length) setTimeout(() => renderDiagrams(diagrams), 30);
-}
-
-async function renderDiagrams(boxes) {
-  const ok = loadLib('lib-mermaid') && self.mermaid;
-  if (ok && !renderDiagrams.init) {
-    renderDiagrams.init = true;
-    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
-  }
-  for (const box of boxes) {
-    box.classList.remove('wait');
-    if (!ok) { box.classList.add('err'); box.textContent = 'Diagram support failed to load.\n\n' + box._src; continue; }
-    const id = 'mmd' + (++mermaidSeq);
-    try {
-      const { svg } = await mermaid.render(id, box._src);
-      mermaidCache.set(box._src, svg);
-      box.innerHTML = svg;
-    } catch (e) {
-      box.classList.add('err');
-      box.textContent = 'Diagram error: ' + (e && e.message || e) + '\n\n' + box._src;
-    }
-    document.querySelectorAll('#' + id + ', #d' + id).forEach(n => { if (!box.contains(n)) n.remove(); });
-  }
-  // diagrams changed heights: keep the anchored line in place unless the user already scrolled
-  if (st.view === 'preview' && Math.abs(pv.scrollTop - pvAnchorTop) < 3) pvScrollToLine(st.line);
-}
-
-/* ------------------------------------------- line <-> pixel position maps */
-function withMirror(fn) {
-  const lines = ta.value.split('\n');
-  mirror.style.width = ta.clientWidth + 'px';
-  const frag = document.createDocumentFragment();
-  for (const l of lines) { const d = document.createElement('div'); d.textContent = l || '​'; frag.appendChild(d); }
-  mirror.replaceChildren(frag);
-  try { return fn(mirror.children); } finally { mirror.replaceChildren(); }
-}
-function edTopLine() {
-  if (ta.scrollTop <= 1) return 0;
-  return withMirror(ch => {
-    const y = ta.scrollTop + 2;
-    let lo = 0, hi = ch.length - 1;                    // first line whose top is at/below the view top
-    while (lo < hi) { const m = (lo + hi) >> 1; if (ch[m].offsetTop >= y) hi = m; else lo = m + 1; }
-    return lo;
-  });
-}
-function edScrollToLine(line) {
-  if (line <= 0) { ta.scrollTop = 0; return; }
-  withMirror(ch => { ta.scrollTop = Math.max(0, ch[clamp(line, 0, ch.length - 1)].offsetTop - TOP_GAP); });
-}
-function pvTopLine() {
-  if (pv.scrollTop <= 1) return 0;
-  const y = pv.scrollTop + TOP_GAP;
-  for (const b of pvBody.children) {
-    if (b._line === undefined) continue;
-    if (b.offsetTop + b.offsetHeight > y + 2) {
-      const frac = clamp((y - b.offsetTop) / Math.max(1, b.offsetHeight), 0, 1);
-      return b._line + Math.min(b._n - 1, Math.round(frac * b._n));
-    }
-  }
-  return st.line;
-}
-function pvScrollToLine(line) {
-  let target = null;
-  for (const b of pvBody.children) { if (b._line === undefined) continue; if (b._line <= line || !target) target = b; else break; }
-  let top = 0;
-  if (target && line > 0) {
-    const frac = clamp((line - target._line) / target._n, 0, 1);
-    top = Math.max(0, target.offsetTop + frac * target.offsetHeight - TOP_GAP);
-  }
-  pv.scrollTop = top;
-  pvAnchorTop = pv.scrollTop;
-}
-
-/* ------------------------------------------------------------------ views */
-function buildToc() {
-  const hs = st.headings.filter(h => h.level <= 3);
-  const frag = document.createDocumentFragment();
-  if (!hs.length) {
-    const p = document.createElement('p'); p.className = 'empty';
-    p.textContent = 'No headers yet. Lines starting with #, ## or ### show up here.';
-    frag.appendChild(p);
-  } else {
-    let cur = -1;
-    hs.forEach((h, i) => { if (h.line <= st.line + 1) cur = i; });
-    const min = Math.min(...hs.map(h => h.level));
-    hs.forEach((h, i) => {
-      const b = document.createElement('button');
-      b.className = 'l' + (h.level - min + 1) + (i === cur ? ' cur' : '');
-      b.textContent = h.text || '(empty header)';
-      b._line = h.line;
-      frag.appendChild(b);
-    });
-    const hint = document.createElement('div'); hint.className = 'hint';
-    hint.textContent = 'Tap: open in Preview · Double-tap: open in Edit';
-    frag.appendChild(hint);
-  }
-  tocEl.replaceChildren(frag);
-  const c = tocEl.querySelector('.cur');
-  tocEl.scrollTop = c ? Math.max(0, c.offsetTop - tocEl.clientHeight / 3) : 0;
-}
-
-function show(view, keepLine) {
-  if (!keepLine && view !== st.view) {
-    if (st.view === 'edit') st.line = edTopLine();
-    else if (st.view === 'preview') st.line = pvTopLine();
-  }
-  if (view !== 'edit') { render(); ta.blur(); }
-  st.view = view;
-  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-selected', b.dataset.view === view);
-  ta.classList.toggle('on', view === 'edit');
-  pv.classList.toggle('on', view === 'preview');
-  tocEl.classList.toggle('on', view === 'toc');
-  if (view === 'edit') edScrollToLine(st.line);
-  else if (view === 'preview') pvScrollToLine(st.line);
-  else buildToc();
-  const sel = getSelection(); if (sel && view !== 'edit') sel.removeAllRanges();
-  saveDraftSoon();
-}
-
-function lineStartPos(line) {
-  const v = ta.value; let pos = 0;
-  for (let i = 0; i < line; i++) { const j = v.indexOf('\n', pos); if (j < 0) break; pos = j + 1; }
-  return pos;
-}
-function goEdit(line) {
-  st.line = line;
-  const pos = lineStartPos(line);
-  try { ta.setSelectionRange(pos, pos); } catch (e) {}
-  show('edit', true);
-}
-// Edit jump: caret on the destination line, header of its section at the top when both fit on screen
-function goEditContext(line) {
-  render();
-  let hl = -1;
-  for (const h of st.headings) if (h.line <= line) hl = h.line; else break;
-  const fits = hl >= 0 && hl < line && withMirror(ch => ch[line].offsetTop + ch[line].offsetHeight - ch[hl].offsetTop <= ta.clientHeight - TOP_GAP - 24);
-  goEdit(line);
-  if (fits) { st.line = hl; edScrollToLine(hl); }
-}
-function goPreview(line) { st.line = line; show('preview', true); }
-
-/* double-tap / double-click detection that works for touch and mouse */
-let lastDouble = -1e9;         // shared, so one physical double-tap can never trigger two jumps
-function onDoubleTap(el, handler) {
-  let down = null, last = null;
-  const fire = e => { if (performance.now() - lastDouble < 400) return; lastDouble = performance.now(); handler(e); };
-  el.addEventListener('pointerdown', e => { if (e.isPrimary) down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
-  el.addEventListener('pointerup', e => {
-    if (!down || !e.isPrimary) return;
-    const tap = e.timeStamp - down.t < 350 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12;
-    down = null;
-    if (!tap) { last = null; return; }
-    if (last && e.timeStamp - last.t < 450 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40) { last = null; fire(e); }
-    else last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
-  });
-  el.addEventListener('dblclick', fire);
-}
-
-const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const LINK_RE = /(?<!!)\[(?:[^\]\\]|\\.)*\]\(\s*<?(?:#|\.?\/)?(?![a-z][a-z0-9+.-]*:|\/)([^)\s>]+)>?[^)]*\)|<a\s[^>]*?href\s*=\s*["']#([^"']+)["'][^>]*>/gi;
-const ANCHOR_RE = /<a\s[^>]*?\b(?:name|id)\s*=\s*["']([^"']+)["'][^>]*>/i;
-
-// line that defines the label: <a name="id">, any id="id", or a header whose slug is id
-function edFindTarget(lines, id) {
-  const re = new RegExp('<[a-z][^>]*\\b(?:name|id)\\s*=\\s*["\']' + reEsc(id) + '["\']', 'i');
-  const i = lines.findIndex(l => re.test(l));
-  if (i >= 0) return i;
-  render();
-  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
-  return h ? h.line : -1;
-}
-function edFindLinkLines(lines, id) {
-  const out = [];
-  lines.forEach((l, i) => { for (const m of l.matchAll(LINK_RE)) if ((m[1] || m[2]).toLowerCase() === id.toLowerCase()) { out.push(i); break; } });
-  return out;
-}
-
-// Edit: double-tap a #link to jump to its label and a label to jump back to the link;
-// double-tap a header line to open Preview at that header
-onDoubleTap(ta, () => setTimeout(() => {
-  if (st.view !== 'edit') return;
-  const v = ta.value, pos = ta.selectionStart;
-  let line = 0; for (let i = v.indexOf('\n'); i >= 0 && i < pos; i = v.indexOf('\n', i + 1)) line++;
-  const lines = v.split('\n');
-  const text = lines[line], col = pos - lineStartPos(line);
-  const atx = /^ {0,3}#{1,6}(?:\s|$)/, under = /^ {0,3}(?:=+|-+)\s*$/;
-  const isHeader = atx.test(text) || under.test(text) || under.test(lines[line + 1] || '');
-
-  const links = [...text.matchAll(LINK_RE)];
-  let link = links.find(m => col >= m.index - 1 && col <= m.index + m[0].length + 1);
-  if (!link && !isHeader && links.length) link = links.reduce((a, b) => Math.abs(b.index - col) < Math.abs(a.index - col) ? b : a);
-  if (link) {
-    const id = link[1] || link[2], t = edFindTarget(lines, id);
-    if (t < 0) { toast('Label "' + id + '" not found'); return; }
-    lastLinkLine.set(id.toLowerCase(), line);
-    goEditContext(t);
-    return;
-  }
-  // the label itself (also when the tap lands on the closing </a> line below it)
-  const anc = ANCHOR_RE.exec(text) || (/^\s*<\/a>\s*$/i.test(text) && line > 0 ? ANCHOR_RE.exec(lines[line - 1]) : null);
-  if (anc) {
-    const id = anc[1], from = edFindLinkLines(lines, id), prev = lastLinkLine.get(id.toLowerCase());
-    if (!from.length) { toast('No link points to "' + id + '"'); return; }
-    goEditContext(from.includes(prev) ? prev : from[0]);
-    return;
-  }
-  if (!isHeader) return;
-  render();
-  const h = st.headings.find(h => h.line <= line && line < h.line + h.n);
-  if (h) goPreview(h.line);
-}, 60));
-
-// Preview: double-tap on a header -> Edit at that header
-onDoubleTap(pv, e => {
-  const h = e.target.closest && e.target.closest('h1,h2,h3,h4,h5,h6');
-  const blk = h && h.closest('.blk');
-  if (blk && blk._line !== undefined && pvBody.contains(blk)) goEdit(blk._line);
-});
-
-/* ---------------------------------------------- in-document links / anchors */
-const hrefId = href => { if (!href || href[0] !== '#') return null; try { return decodeURIComponent(href.slice(1)); } catch (e) { return href.slice(1); } };
-const lastLinkFrom = new Map();     // anchor id -> link element (preview) last used to jump there
-const lastLinkLine = new Map();     // anchor id -> source line (edit) of the link last used to jump there
-
-function pvFindTarget(id) {
-  const all = [...pvBody.querySelectorAll('[id], [name]')].filter(el => !el.closest('.mmd, .katex'));
-  const key = el => el.getAttribute('name') || el.id;
-  const el = all.find(el => key(el) === id) || all.find(el => key(el).toLowerCase() === id.toLowerCase());
-  if (el) return el;
-  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
-  return h ? h.el : null;
-}
-function pvFindLinks(id) {
-  return [...pvBody.querySelectorAll('a[href^="#"]')].filter(a => (hrefId(a.getAttribute('href')) || '').toLowerCase() === id.toLowerCase());
-}
-// the header of the section an element sits in (the element's own block when it is a header)
-function pvHeaderAbove(el) {
-  for (let b = el.closest('.blk'); b; b = b.previousElementSibling) {
-    const h = b.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6');
-    if (h) return h;
-  }
-  return null;
-}
-// scroll so the header above the destination is at the top, as long as the destination still fits on screen
-function pvJumpTo(el) {
-  const pvTop = pv.getBoundingClientRect().top, r = el.getBoundingClientRect();
-  const h = pvHeaderAbove(el), hTop = h ? h.getBoundingClientRect().top : r.top;
-  const top = h && r.bottom - hTop <= pv.clientHeight - TOP_GAP - 24 ? hTop : r.top;
-  pv.scrollTop += top - pvTop - TOP_GAP;
-  pvAnchorTop = pv.scrollTop;
-  st.line = pvTopLine();
-  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-  saveDraftSoon();
-}
-
-// Preview: a link to #label jumps to the label; tapping the label marker jumps back to the link
-pv.addEventListener('click', e => {
-  if (!e.target.closest) return;
-  const mark = e.target.closest('.anchor-mark');
-  if (mark) {
-    e.preventDefault();
-    const id = mark.dataset.anchor;
-    const prev = lastLinkFrom.get(id);
-    const link = prev && pvBody.contains(prev) ? prev : pvFindLinks(id)[0];
-    if (link) pvJumpTo(link); else toast('No link points to "' + id + '"');
-    return;
-  }
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  e.preventDefault();
-  const id = hrefId(a.getAttribute('href'));
-  const target = id && pvFindTarget(id);
-  if (!target) { toast('Label "' + id + '" not found'); return; }
-  lastLinkFrom.set(target.dataset && target.dataset.anchor || id, a);
-  pvJumpTo(target);
-});
-pv.addEventListener('change', e => {
-  const box = e.target;
-  if (!box.matches || !box.matches('input[type="checkbox"]') || box._k === undefined) return;
-  const blk = box.closest('.blk'); if (!blk) return;
-  const lines = ta.value.split('\n');
-  let k = -1;
-  for (let i = blk._line; i < blk._line + blk._n; i++) {
-    if (TASK_RE.test(lines[i] || '') && ++k === box._k) {
-      lines[i] = lines[i].replace(TASK_RE, (m, pre) => pre + (box.checked ? '[x]' : '[ ]'));
-      ta.value = lines.join('\n');
-      st.rendered = ta.value;
-      setDirty(true);
-      return;
-    }
-  }
-});
-
-// TOC: tap -> Preview, double-tap -> Edit
-let tocTimer = 0, tocBtn = null;
-tocEl.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('button');
-  if (!b || b._line === undefined) return;
-  if (tocTimer && tocBtn === b) { clearTimeout(tocTimer); tocTimer = 0; goEdit(b._line); return; }
-  clearTimeout(tocTimer); tocBtn = b;
-  tocTimer = setTimeout(() => { tocTimer = 0; goPreview(b._line); }, 300);
-});
-
-document.querySelector('.seg').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (b && b.dataset.view !== st.view) show(b.dataset.view);
-});
-
-ta.addEventListener('input', () => { if (!st.dirty) setDirty(true); else saveDraftSoon(); });
-addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveDraft(); });
-addEventListener('pagehide', saveDraft);
-
-/* ---------------------------------------------------------- recent files */
-// Each entry: {name, ts, text (snapshot, may be null), handle (when the browser gives one)}
-const MAX_RECENTS = 20;
-let recents = [];
-async function loadRecents() {
-  let r = await idbGet('recents');
-  if (!Array.isArray(r)) { try { r = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { r = []; } }
-  recents = Array.isArray(r) ? r : [];
-}
-async function addRecent(name, text, handle) {
-  const keep = [];
-  for (const r of recents) {
-    let same = r.name === name;
-    if (same && handle && r.handle && r.handle.isSameEntry) { try { same = await r.handle.isSameEntry(handle); } catch (e) {} }
-    if (!same) keep.push(r);
-  }
-  recents = [{ name, ts: Date.now(), text: text.length <= 1048576 ? text : null, handle: handle || null }, ...keep].slice(0, MAX_RECENTS);
-  idbSet('recents', recents);
-  // the fallback copy shares limited storage with the draft, so only the newest snapshots keep their text
-  let budget = 1500000;
-  const plain = recents.map(r => { const keepText = r.text != null && (budget -= r.text.length) >= 0; return { name: r.name, ts: r.ts, text: keepText ? r.text : null }; });
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify(plain)); }
-  catch (e) { try { localStorage.setItem(RECENT_KEY, JSON.stringify(plain.map(r => ({ ...r, text: null })))); } catch (e2) {} }
-}
-function renderRecents() {
-  const box = $('recent');
-  const list = recents.filter(r => r.name !== st.name && (r.handle || r.text != null));
-  box.replaceChildren();
-  box.hidden = !list.length;
-  if (!list.length) return;
-  const lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = 'Recent'; box.appendChild(lbl);
-  for (const r of list) {
-    const b = document.createElement('button'); b.setAttribute('role', 'menuitem');
-    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg>';
-    const sp = document.createElement('span'); sp.textContent = r.name; b.appendChild(sp);
-    b._recent = r; box.appendChild(b);
-  }
-  // show as many as fit on screen without pushing the file operations out of view
-  while (menu.scrollHeight > menu.clientHeight + 1 && box.lastElementChild && box.lastElementChild !== lbl) box.lastElementChild.remove();
-  if (box.lastElementChild === lbl) { box.replaceChildren(); box.hidden = true; }
-}
-async function openRecent(r) {
-  if (!await confirmDiscard('open "' + r.name + '"')) return;
-  if (r.handle) {
-    try {
-      if (r.handle.queryPermission && await r.handle.queryPermission({ mode: 'read' }) !== 'granted') await r.handle.requestPermission({ mode: 'read' });
-      await readFile(await r.handle.getFile(), r.handle);
-      return;
-    } catch (e) { if (isAbort(e)) return; console.warn(e); }
-  }
-  if (r.text == null) { toast('Could not open ' + r.name + ' – use Open… instead'); return; }
-  openDoc(r.text, r.name, null);
-  addRecent(r.name, r.text, null);
-  toast('Opened the last saved copy of ' + r.name);
-}
-
-/* ------------------------------------------------------------- file menu */
-function openMenu(open) {
-  menu.hidden = scrim.hidden = !open;
-  if (open) renderRecents();          // after showing, so it can measure what fits
-  menuBtn.setAttribute('aria-expanded', open);
-}
-menuBtn.addEventListener('click', () => openMenu(menu.hidden));
-scrim.addEventListener('click', () => openMenu(false));
-menu.addEventListener('click', e => {
-  const rb = e.target.closest('#recent button');
-  if (rb && rb._recent) { openMenu(false); openRecent(rb._recent).catch(err => { console.error(err); toast('Could not open file'); }); return; }
-  const b = e.target.closest('button[data-act]'); if (!b) return;
-  openMenu(false);
-  actions[b.dataset.act]().catch(err => { console.error(err); toast('Something went wrong: ' + (err && err.message || err)); });
-});
-
-function setDoc(text, name, handle) {
-  ta.value = String(text).replace(/^﻿/, '').replace(/\r\n?/g, '\n');
-  st.name = name || DEFAULT_NAME; st.handle = handle || null; st.rendered = null; st.line = 0;
-  idbSet('handle', st.handle);
-  try { ta.setSelectionRange(0, 0); } catch (e) {}
-  show(st.view, true);
-  setDirty(false); saveDraft();
-}
-
-// a file that was just opened starts on its table of contents (or Preview when it has no headers)
-function openDoc(text, name, handle) {
-  setDoc(text, name, handle);
-  render();
-  show(st.headings.some(h => h.level <= 3) ? 'toc' : 'preview', true);
-}
-
-async function readFile(file, handle) {
-  if (file.size > 20 * 1024 * 1024) { toast('That file is too large to edit here'); return; }
-  openDoc(await file.text(), file.name, handle);
-  addRecent(st.name, ta.value, handle);
-  toast('Opened ' + file.name);
-}
-
-function suggestedName() {
-  if (st.name !== DEFAULT_NAME) return st.name;
-  render();
-  const h = st.headings[0];
-  const base = h ? h.text.replace(/[\\/:*?"<>|#]+/g, ' ').trim().replace(/\s+/g, '-').slice(0, 60) : '';
-  return (base || 'untitled') + '.md';
-}
-
-async function writeHandle(handle) {
-  if (handle.queryPermission && await handle.queryPermission({ mode: 'readwrite' }) !== 'granted') {
-    if (await handle.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new DOMException('Permission denied', 'NotAllowedError');
-  }
-  const w = await handle.createWritable();
-  await w.write(ta.value);
-  await w.close();
-}
-
-function download(name) {
-  const url = URL.createObjectURL(new Blob([ta.value], { type: 'text/markdown' }));
-  const a = document.createElement('a'); a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
-
-const actions = {
-  async new() {
-    if (!await confirmDiscard('start a new file')) return;
-    st.view = 'edit';
-    setDoc('', DEFAULT_NAME, null);
-    ta.focus();
-  },
-
-  async open() {
-    if (!await confirmDiscard('open another file')) return;
-    if (window.showOpenFilePicker) {
-      try {
-        const [h] = await showOpenFilePicker({ multiple: false });
-        await readFile(await h.getFile(), h);
-        return;
-      } catch (e) { if (isAbort(e)) return; console.warn(e); }
-    }
-    const inp = $('filePick'); inp.value = ''; inp.click();
-  },
-
-  async save() {
-    if (st.handle) {
-      try { await writeHandle(st.handle); setDirty(false); addRecent(st.name, ta.value, st.handle); toast('Saved ' + st.name); return; }
-      catch (e) { if (isAbort(e)) return; console.warn(e); toast('Could not write to the original location – choose where to save'); }
-    }
-    return actions.saveas();
-  },
-
-  async saveas() {
-    const name = suggestedName();
-    if (window.showSaveFilePicker) {
-      let h;
-      try {
-        try { h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'] } }] }); }
-        catch (e) { if (e.name !== 'TypeError') throw e; h = await showSaveFilePicker({ suggestedName: name }); }
-        await writeHandle(h);
-        st.handle = h; st.name = h.name; idbSet('handle', h);
-        setDirty(false); saveDraft(); addRecent(st.name, ta.value, h); toast('Saved ' + st.name);
-        return;
-      } catch (e) { if (isAbort(e)) return; console.warn(e); }
-    }
-    download(name);
-    st.name = name; setDirty(false); addRecent(name, ta.value, null);
-    toast('Saved a copy to Downloads (saving in place is not supported in this browser mode)', 4200);
-  },
-
-  async install() {
-    if (!installEvt) return;
-    installEvt.prompt(); await installEvt.userChoice; installEvt = null;
-    menu.querySelector('[data-act="install"]').hidden = true;
-  },
-};
-
-$('filePick').addEventListener('change', e => {
-  const f = e.target.files && e.target.files[0];
-  if (f) readFile(f, null).catch(err => toast('Could not read file: ' + err.message));
-});
-
-addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); actions.save().catch(console.error); }
-  if (e.key === 'Escape' && !menu.hidden) openMenu(false);
-});
-
-let installEvt = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; menu.querySelector('[data-act="install"]').hidden = false; });
-addEventListener('appinstalled', () => { installEvt = null; menu.querySelector('[data-act="install"]').hidden = true; });
-
-/* ---------------------------------------------------------------- startup */
-async function receiveShared() {
-  // a file shared to the installed app arrives through the service worker (see sw.js)
-  if (!/[?&]shared=1/.test(location.search)) return;
-  history.replaceState(null, '', location.pathname);
-  try {
-    const cache = await caches.open('mded-share');
-    const res = await cache.match('shared-file');
-    if (!res) return;
-    const name = decodeURIComponent(res.headers.get('X-File-Name') || '') || DEFAULT_NAME;
-    const text = await res.text();
-    await cache.delete('shared-file');
-    if (!await confirmDiscard('open the shared file')) return;
-    openDoc(text, name, null); setDirty(true);
-    toast('Received ' + name);
-  } catch (e) { console.warn(e); }
-}
-
-(async function init() {
-  const d = loadDraft();
-  if (d && typeof d.text === 'string') {
-    ta.value = d.text; st.name = d.name || DEFAULT_NAME; st.dirty = !!d.dirty; st.line = d.line || 0;
-    try { ta.setSelectionRange(d.sel || 0, d.sel || 0); } catch (e) {}
-    const view = ['edit', 'preview', 'toc'].includes(d.view) ? d.view : 'edit';
-    show(view, true);
-    if (view === 'edit' && d.edScroll) ta.scrollTop = d.edScroll;
-    if (d.hasHandle) idbGet('handle').then(h => { if (h && !st.handle) { st.handle = h; updateUi(); } });
-  }
-  updateUi();
-  loadRecents();
-
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker not registered', e));
-  }
-  if ('launchQueue' in window) {
-    launchQueue.setConsumer(async p => {
-      if (!p.files || !p.files.length) return;
-      if (!await confirmDiscard('open this file')) return;
-      const h = p.files[0]; readFile(await h.getFile(), h);
-    });
-  }
-  receiveShared();
-})();
-
-})();
-
-</script>
-<!-- Heavy libraries are stored as inert text and only evaluated when a document needs them. -->
+<!-- Heavy libraries are stored as inert text and only evaluated when a document needs them.
+     They come before the app code so they are always parsed by the time the app starts. -->
 <script type="text/plain" id="lib-hljs">/*!
   Highlight.js v11.12.0 (git: f7f7d3803b)
   (c) 2006-2026 Josh Goebel <hello@joshgoebel.com> and other contributors
@@ -6669,6 +5896,789 @@ cytoscape/dist/cytoscape.esm.mjs:
   (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
 */
 globalThis["mermaid"] = __esbuild_esm_mermaid_nm["mermaid"].default;
+</script>
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const ta = $('ed'), pv = $('pv'), pvBody = $('pvBody'), tocEl = $('toc'), mirror = $('mirror');
+const menu = $('menu'), scrim = $('scrim'), menuBtn = $('menuBtn');
+const DRAFT_KEY = 'mded.draft.v1';
+const RECENT_KEY = 'mded.recent.v1';
+const DEFAULT_NAME = 'untitled.md';
+const TOP_GAP = 8;            // px kept above the line that is aligned to the top of a view
+const TASK_RE = /^([\s>]*(?:[-*+]|\d+[.)])\s+)\[( |x|X)\]/;
+
+const st = {
+  name: DEFAULT_NAME, dirty: false, handle: null, view: 'edit',
+  line: 0,              // source line currently aligned to the top of the views
+  rendered: null,       // text the preview DOM was built from
+  headings: [],         // {level, text, line, n, el}
+};
+
+/* ------------------------------------------------------------------ utils */
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const isAbort = e => e && (e.name === 'AbortError' || e.name === 'NotAllowedError' && /abort|cancel/i.test(e.message || ''));
+
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), ms);
+}
+
+function confirmDiscard(what) {
+  if (!st.dirty || !ta.value.trim()) return Promise.resolve(true);
+  const dlg = $('dlg');
+  $('dlgText').textContent = `"${st.name}" has unsaved changes. Discard them and ${what}?`;
+  if (!dlg.showModal) return Promise.resolve(confirm($('dlgText').textContent));
+  return new Promise(res => {
+    const done = v => { dlg.close(); $('dlgOk').onclick = $('dlgCancel').onclick = dlg.oncancel = null; res(v); };
+    $('dlgOk').onclick = () => done(true);
+    $('dlgCancel').onclick = () => done(false);
+    dlg.oncancel = e => { e.preventDefault(); done(false); };
+    dlg.showModal();
+  });
+}
+
+/* tiny key/value store in IndexedDB – used to remember the file handle between launches */
+function idbOpen() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('mded', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function idbSet(key, val) {
+  try {
+    const db = await idbOpen();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('kv', 'readwrite');
+      if (val == null) tx.objectStore('kv').delete(key); else tx.objectStore('kv').put(val, key);
+      tx.oncomplete = res; tx.onerror = tx.onabort = () => rej(tx.error);
+    });
+    db.close();
+  } catch (e) { /* storage unavailable (e.g. opened as a local file) */ }
+}
+async function idbGet(key) {
+  try {
+    const db = await idbOpen();
+    const v = await new Promise((res, rej) => {
+      const rq = db.transaction('kv').objectStore('kv').get(key);
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+    });
+    db.close(); return v;
+  } catch (e) { return undefined; }
+}
+
+/* ------------------------------------------------------------------ draft */
+let draftTimer, draftWarned = false;
+function saveDraft() {
+  clearTimeout(draftTimer); draftTimer = 0;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      text: ta.value, name: st.name, dirty: st.dirty, view: st.view, line: st.line,
+      edScroll: ta.scrollTop, sel: ta.selectionStart, hasHandle: !!st.handle,
+    }));
+  } catch (e) {
+    if (!draftWarned) { draftWarned = true; toast('Draft autosave is not available here – save your file manually'); }
+  }
+}
+function saveDraftSoon() { if (!draftTimer) draftTimer = setTimeout(saveDraft, 400); }
+function loadDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return null; } }
+
+function updateUi() {
+  document.title = (st.dirty ? '• ' : '') + st.name + ' – Markdown Editor';
+  $('fileName').textContent = st.name;
+  $('fileState').textContent = st.dirty ? 'Unsaved changes (draft kept automatically)' : (st.handle ? 'Saved' : 'No changes');
+  $('dirtyDot').hidden = !st.dirty;
+}
+function setDirty(d) { st.dirty = d; updateUi(); saveDraftSoon(); }
+
+/* ------------------------------------------------------------ lazy libs */
+const libs = {};
+// Only success is remembered: after a failure the next render tries again.
+function loadLib(id) {
+  if (libs[id]) return true;
+  const el = $(id);
+  if (!el) { console.error('Library ' + id + ' is missing from the page'); return false; }
+  try { (0, eval)(el.textContent); libs[id] = true; el.remove(); return true; }
+  catch (e) { console.error('Failed to load ' + id, e); return false; }
+}
+function loadKatex() {
+  if (!loadLib('lib-katex')) return false;
+  const css = $('lib-katex-css');
+  if (css) { const s = document.createElement('style'); s.textContent = css.textContent; document.head.appendChild(s); css.remove(); }
+  return true;
+}
+
+/* -------------------------------------------------------------- markdown */
+const md = new marked.Marked({ gfm: true });
+md.use({ extensions: [
+  { name: 'mathBlock', level: 'block',
+    start(src) { const m = /(?:^|\n) {0,3}\$\$/.exec(src); return m ? m.index + (m[0][0] === '\n' ? 1 : 0) : undefined; },
+    tokenizer(src) {
+      const m = /^ {0,3}\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/.exec(src);
+      if (m) return { type: 'mathBlock', raw: m[0], text: m[1].trim() };
+    },
+    renderer(t) { return `<div class="math math-d"><code>${esc(t.text)}</code></div>\n`; } },
+  { name: 'mathInline', level: 'inline',
+    start(src) { const i = src.indexOf('$'); return i < 0 ? undefined : i; },
+    tokenizer(src) {
+      let m = /^\$\$([^$\n]+?)\$\$/.exec(src);
+      if (m) return { type: 'mathInline', raw: m[0], text: m[1].trim(), display: true };
+      m = /^\$(?!\s)((?:\\.|[^\\$\n])+?)(?<!\s)\$(?!\d)/.exec(src);
+      if (m) return { type: 'mathInline', raw: m[0], text: m[1] };
+    },
+    renderer(t) { return `<span class="math${t.display ? ' math-d' : ''}"><code>${esc(t.text)}</code></span>`; } },
+] });
+
+DOMPurify.addHook('afterSanitizeAttributes', n => {
+  if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')
+      && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(n.getAttribute('href'))) {
+    // no web address scheme (e.g. "(faq-sw-alm)"): treat it as a label inside this document
+    n.setAttribute('href', '#' + n.getAttribute('href').replace(/^\.?\//, ''));
+  }
+  if (n.tagName === 'A' && n.hasAttribute('href') && !n.getAttribute('href').startsWith('#')) {
+    // accept Windows-style web addresses such as https:\\www.example.com
+    const href = n.getAttribute('href');
+    if (/^https?:/i.test(href) && /\\|%5C/i.test(href)) n.setAttribute('href', href.replace(/\\|%5C/gi, '/').replace(/^(https?:)\/*/i, '$1//'));
+    n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer');
+  }
+});
+
+const slug = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
+const mermaidCache = new Map();
+let mermaidSeq = 0, pvAnchorTop = -1;
+
+function render() {
+  const text = ta.value;
+  if (st.rendered === text) return;
+  st.rendered = text; st.headings = [];
+  const frag = document.createDocumentFragment();
+  let tokens;
+  try { tokens = md.lexer(text); } catch (e) { console.error(e); tokens = [{ type: 'code', raw: text, text }]; }
+  let line = 0;
+  for (const t of tokens) {
+    const raw = t.raw || '';
+    if (t.type !== 'space' && t.type !== 'def') {
+      const one = [t]; one.links = tokens.links;
+      let html;
+      try { html = md.parser(one); } catch (e) { html = `<pre>${esc(raw)}</pre>`; }
+      const d = document.createElement('div');
+      d.className = 'blk';
+      d._line = line;
+      d._n = raw.replace(/\n+$/, '').split('\n').length;
+      d.appendChild(DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true }));
+      if (t.type === 'heading') st.headings.push({ level: t.depth, text: d.textContent.trim(), line, n: d._n, el: d });
+      frag.appendChild(d);
+    }
+    line += (raw.match(/\n/g) || []).length;
+  }
+  if (!frag.childNodes.length) {
+    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Nothing to preview yet. Write something in Edit.';
+    frag.appendChild(p);
+  }
+  pvBody.replaceChildren(frag);
+  enhance(text);
+}
+
+function enhance(text) {
+  // named anchors (<a name="x"></a> or <a id="x">) become visible markers that lead back to the link
+  for (const a of pvBody.querySelectorAll('a[name]:not([href]), a[id]:not([href])')) {
+    const id = a.getAttribute('name') || a.id;
+    a.classList.add('anchor-mark');
+    a.title = 'Back to the link that points here';
+    if (!a.textContent.trim()) a.textContent = id;
+    a.dataset.anchor = id;
+  }
+  // task checkboxes: enable only where they can be mapped back to source lines unambiguously
+  const boxes = pvBody.querySelectorAll('input[type="checkbox"]');
+  if (boxes.length) {
+    const lines = text.split('\n');
+    for (const blk of pvBody.children) {
+      const bs = blk.querySelectorAll('input[type="checkbox"]');
+      if (!bs.length) continue;
+      let count = 0;
+      for (let i = blk._line; i < blk._line + blk._n; i++) if (TASK_RE.test(lines[i] || '')) count++;
+      if (count === bs.length) bs.forEach((b, k) => { b.disabled = false; b._k = k; });
+    }
+  }
+  // code highlighting + mermaid placeholders
+  const diagrams = [];
+  for (const code of pvBody.querySelectorAll('pre > code')) {
+    const lang = (/(?:^|\s)language-(\S+)/.exec(code.className) || [])[1];
+    if (!lang) continue;
+    if (lang === 'mermaid') {
+      const box = document.createElement('div');
+      box.className = 'mmd'; box._src = code.textContent;
+      const cached = mermaidCache.get(box._src);
+      if (cached) box.innerHTML = cached; else { box.classList.add('wait'); box.textContent = 'Rendering diagram…'; diagrams.push(box); }
+      code.parentNode.replaceWith(box);
+    } else if (loadLib('lib-hljs') && self.hljs && hljs.getLanguage(lang)) {
+      try { code.innerHTML = hljs.highlight(code.textContent, { language: lang, ignoreIllegals: true }).value; code.classList.add('hljs'); } catch (e) {}
+    }
+  }
+  // math
+  const maths = pvBody.querySelectorAll('.math');
+  if (maths.length && loadKatex() && self.katex) {
+    for (const el of maths) {
+      try { katex.render(el.textContent, el, { displayMode: el.classList.contains('math-d'), throwOnError: false }); } catch (e) {}
+    }
+  }
+  if (diagrams.length) setTimeout(() => renderDiagrams(diagrams), 30);
+}
+
+async function renderDiagrams(boxes) {
+  const ok = loadLib('lib-mermaid') && self.mermaid;
+  if (ok && !renderDiagrams.init) {
+    renderDiagrams.init = true;
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+  }
+  for (const box of boxes) {
+    box.classList.remove('wait');
+    if (!ok) { box.classList.add('err', 'retry'); box.textContent = 'Diagram support failed to load – tap to try again.\n\n' + box._src; continue; }
+    const id = 'mmd' + (++mermaidSeq);
+    try {
+      const { svg } = await mermaid.render(id, box._src);
+      mermaidCache.set(box._src, svg);
+      box.innerHTML = svg;
+    } catch (e) {
+      box.classList.add('err');
+      box.textContent = 'Diagram error: ' + (e && e.message || e) + '\n\n' + box._src;
+    }
+    document.querySelectorAll('#' + id + ', #d' + id).forEach(n => { if (!box.contains(n)) n.remove(); });
+  }
+  // diagrams changed heights: keep the anchored line in place unless the user already scrolled
+  if (st.view === 'preview' && Math.abs(pv.scrollTop - pvAnchorTop) < 3) pvScrollToLine(st.line);
+}
+
+/* ------------------------------------------- line <-> pixel position maps */
+function withMirror(fn) {
+  const lines = ta.value.split('\n');
+  mirror.style.width = ta.clientWidth + 'px';
+  const frag = document.createDocumentFragment();
+  for (const l of lines) { const d = document.createElement('div'); d.textContent = l || '​'; frag.appendChild(d); }
+  mirror.replaceChildren(frag);
+  try { return fn(mirror.children); } finally { mirror.replaceChildren(); }
+}
+function edTopLine() {
+  if (ta.scrollTop <= 1) return 0;
+  return withMirror(ch => {
+    const y = ta.scrollTop + 2;
+    let lo = 0, hi = ch.length - 1;                    // first line whose top is at/below the view top
+    while (lo < hi) { const m = (lo + hi) >> 1; if (ch[m].offsetTop >= y) hi = m; else lo = m + 1; }
+    return lo;
+  });
+}
+function edScrollToLine(line) {
+  if (line <= 0) { ta.scrollTop = 0; return; }
+  withMirror(ch => { ta.scrollTop = Math.max(0, ch[clamp(line, 0, ch.length - 1)].offsetTop - TOP_GAP); });
+}
+function pvTopLine() {
+  if (pv.scrollTop <= 1) return 0;
+  const y = pv.scrollTop + TOP_GAP;
+  for (const b of pvBody.children) {
+    if (b._line === undefined) continue;
+    if (b.offsetTop + b.offsetHeight > y + 2) {
+      const frac = clamp((y - b.offsetTop) / Math.max(1, b.offsetHeight), 0, 1);
+      return b._line + Math.min(b._n - 1, Math.round(frac * b._n));
+    }
+  }
+  return st.line;
+}
+function pvScrollToLine(line) {
+  let target = null;
+  for (const b of pvBody.children) { if (b._line === undefined) continue; if (b._line <= line || !target) target = b; else break; }
+  let top = 0;
+  if (target && line > 0) {
+    const frac = clamp((line - target._line) / target._n, 0, 1);
+    top = Math.max(0, target.offsetTop + frac * target.offsetHeight - TOP_GAP);
+  }
+  pv.scrollTop = top;
+  pvAnchorTop = pv.scrollTop;
+}
+
+/* ------------------------------------------------------------------ views */
+function buildToc() {
+  const hs = st.headings.filter(h => h.level <= 3);
+  const frag = document.createDocumentFragment();
+  if (!hs.length) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'No headers yet. Lines starting with #, ## or ### show up here.';
+    frag.appendChild(p);
+  } else {
+    let cur = -1;
+    hs.forEach((h, i) => { if (h.line <= st.line + 1) cur = i; });
+    const min = Math.min(...hs.map(h => h.level));
+    hs.forEach((h, i) => {
+      const b = document.createElement('button');
+      b.className = 'l' + (h.level - min + 1) + (i === cur ? ' cur' : '');
+      b.textContent = h.text || '(empty header)';
+      b._line = h.line;
+      frag.appendChild(b);
+    });
+    const hint = document.createElement('div'); hint.className = 'hint';
+    hint.textContent = 'Tap: open in Preview · Double-tap: open in Edit';
+    frag.appendChild(hint);
+  }
+  tocEl.replaceChildren(frag);
+  const c = tocEl.querySelector('.cur');
+  tocEl.scrollTop = c ? Math.max(0, c.offsetTop - tocEl.clientHeight / 3) : 0;
+}
+
+function show(view, keepLine) {
+  if (!keepLine && view !== st.view) {
+    if (st.view === 'edit') st.line = edTopLine();
+    else if (st.view === 'preview') st.line = pvTopLine();
+  }
+  if (view !== 'edit') { render(); ta.blur(); }
+  st.view = view;
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-selected', b.dataset.view === view);
+  ta.classList.toggle('on', view === 'edit');
+  pv.classList.toggle('on', view === 'preview');
+  tocEl.classList.toggle('on', view === 'toc');
+  if (view === 'edit') edScrollToLine(st.line);
+  else if (view === 'preview') pvScrollToLine(st.line);
+  else buildToc();
+  const sel = getSelection(); if (sel && view !== 'edit') sel.removeAllRanges();
+  saveDraftSoon();
+}
+
+function lineStartPos(line) {
+  const v = ta.value; let pos = 0;
+  for (let i = 0; i < line; i++) { const j = v.indexOf('\n', pos); if (j < 0) break; pos = j + 1; }
+  return pos;
+}
+function goEdit(line) {
+  st.line = line;
+  const pos = lineStartPos(line);
+  try { ta.setSelectionRange(pos, pos); } catch (e) {}
+  show('edit', true);
+}
+// Edit jump: caret on the destination line, header of its section at the top when both fit on screen
+function goEditContext(line) {
+  render();
+  let hl = -1;
+  for (const h of st.headings) if (h.line <= line) hl = h.line; else break;
+  const fits = hl >= 0 && hl < line && withMirror(ch => ch[line].offsetTop + ch[line].offsetHeight - ch[hl].offsetTop <= ta.clientHeight - TOP_GAP - 24);
+  goEdit(line);
+  if (fits) { st.line = hl; edScrollToLine(hl); }
+}
+function goPreview(line) { st.line = line; show('preview', true); }
+
+/* double-tap / double-click detection that works for touch and mouse */
+let lastDouble = -1e9;         // shared, so one physical double-tap can never trigger two jumps
+function onDoubleTap(el, handler) {
+  let down = null, last = null;
+  const fire = e => { if (performance.now() - lastDouble < 400) return; lastDouble = performance.now(); handler(e); };
+  el.addEventListener('pointerdown', e => { if (e.isPrimary) down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
+  el.addEventListener('pointerup', e => {
+    if (!down || !e.isPrimary) return;
+    const tap = e.timeStamp - down.t < 350 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12;
+    down = null;
+    if (!tap) { last = null; return; }
+    if (last && e.timeStamp - last.t < 450 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40) { last = null; fire(e); }
+    else last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  });
+  el.addEventListener('dblclick', fire);
+}
+
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const LINK_RE = /(?<!!)\[(?:[^\]\\]|\\.)*\]\(\s*<?(?:#|\.?\/)?(?![a-z][a-z0-9+.-]*:|\/)([^)\s>]+)>?[^)]*\)|<a\s[^>]*?href\s*=\s*["']#([^"']+)["'][^>]*>/gi;
+const ANCHOR_RE = /<a\s[^>]*?\b(?:name|id)\s*=\s*["']([^"']+)["'][^>]*>/i;
+
+// line that defines the label: <a name="id">, any id="id", or a header whose slug is id
+function edFindTarget(lines, id) {
+  const re = new RegExp('<[a-z][^>]*\\b(?:name|id)\\s*=\\s*["\']' + reEsc(id) + '["\']', 'i');
+  const i = lines.findIndex(l => re.test(l));
+  if (i >= 0) return i;
+  render();
+  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
+  return h ? h.line : -1;
+}
+function edFindLinkLines(lines, id) {
+  const out = [];
+  lines.forEach((l, i) => { for (const m of l.matchAll(LINK_RE)) if ((m[1] || m[2]).toLowerCase() === id.toLowerCase()) { out.push(i); break; } });
+  return out;
+}
+
+// Edit: double-tap a #link to jump to its label and a label to jump back to the link;
+// double-tap a header line to open Preview at that header
+onDoubleTap(ta, () => setTimeout(() => {
+  if (st.view !== 'edit') return;
+  const v = ta.value, pos = ta.selectionStart;
+  let line = 0; for (let i = v.indexOf('\n'); i >= 0 && i < pos; i = v.indexOf('\n', i + 1)) line++;
+  const lines = v.split('\n');
+  const text = lines[line], col = pos - lineStartPos(line);
+  const atx = /^ {0,3}#{1,6}(?:\s|$)/, under = /^ {0,3}(?:=+|-+)\s*$/;
+  const isHeader = atx.test(text) || under.test(text) || under.test(lines[line + 1] || '');
+
+  const links = [...text.matchAll(LINK_RE)];
+  let link = links.find(m => col >= m.index - 1 && col <= m.index + m[0].length + 1);
+  if (!link && !isHeader && links.length) link = links.reduce((a, b) => Math.abs(b.index - col) < Math.abs(a.index - col) ? b : a);
+  if (link) {
+    const id = link[1] || link[2], t = edFindTarget(lines, id);
+    if (t < 0) { toast('Label "' + id + '" not found'); return; }
+    lastLinkLine.set(id.toLowerCase(), line);
+    goEditContext(t);
+    return;
+  }
+  // the label itself (also when the tap lands on the closing </a> line below it)
+  const anc = ANCHOR_RE.exec(text) || (/^\s*<\/a>\s*$/i.test(text) && line > 0 ? ANCHOR_RE.exec(lines[line - 1]) : null);
+  if (anc) {
+    const id = anc[1], from = edFindLinkLines(lines, id), prev = lastLinkLine.get(id.toLowerCase());
+    if (!from.length) { toast('No link points to "' + id + '"'); return; }
+    goEditContext(from.includes(prev) ? prev : from[0]);
+    return;
+  }
+  if (!isHeader) return;
+  render();
+  const h = st.headings.find(h => h.line <= line && line < h.line + h.n);
+  if (h) goPreview(h.line);
+}, 60));
+
+// Preview: double-tap on a header -> Edit at that header
+onDoubleTap(pv, e => {
+  const h = e.target.closest && e.target.closest('h1,h2,h3,h4,h5,h6');
+  const blk = h && h.closest('.blk');
+  if (blk && blk._line !== undefined && pvBody.contains(blk)) goEdit(blk._line);
+});
+
+/* ---------------------------------------------- in-document links / anchors */
+const hrefId = href => { if (!href || href[0] !== '#') return null; try { return decodeURIComponent(href.slice(1)); } catch (e) { return href.slice(1); } };
+const lastLinkFrom = new Map();     // anchor id -> link element (preview) last used to jump there
+const lastLinkLine = new Map();     // anchor id -> source line (edit) of the link last used to jump there
+
+function pvFindTarget(id) {
+  const all = [...pvBody.querySelectorAll('[id], [name]')].filter(el => !el.closest('.mmd, .katex'));
+  const key = el => el.getAttribute('name') || el.id;
+  const el = all.find(el => key(el) === id) || all.find(el => key(el).toLowerCase() === id.toLowerCase());
+  if (el) return el;
+  const h = st.headings.find(h => slug(h.text) === id.toLowerCase());
+  return h ? h.el : null;
+}
+function pvFindLinks(id) {
+  return [...pvBody.querySelectorAll('a[href^="#"]')].filter(a => (hrefId(a.getAttribute('href')) || '').toLowerCase() === id.toLowerCase());
+}
+// the header of the section an element sits in (the element's own block when it is a header)
+function pvHeaderAbove(el) {
+  for (let b = el.closest('.blk'); b; b = b.previousElementSibling) {
+    const h = b.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6');
+    if (h) return h;
+  }
+  return null;
+}
+// scroll so the header above the destination is at the top, as long as the destination still fits on screen
+function pvJumpTo(el) {
+  const pvTop = pv.getBoundingClientRect().top, r = el.getBoundingClientRect();
+  const h = pvHeaderAbove(el), hTop = h ? h.getBoundingClientRect().top : r.top;
+  const top = h && r.bottom - hTop <= pv.clientHeight - TOP_GAP - 24 ? hTop : r.top;
+  pv.scrollTop += top - pvTop - TOP_GAP;
+  pvAnchorTop = pv.scrollTop;
+  st.line = pvTopLine();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  saveDraftSoon();
+}
+
+// Preview: tap a diagram that failed to load to try again
+pv.addEventListener('click', e => {
+  const box = e.target.closest && e.target.closest('.mmd.retry');
+  if (!box) return;
+  box.className = 'mmd wait'; box.textContent = 'Rendering diagram…';
+  setTimeout(() => renderDiagrams([box]), 30);
+});
+
+// Preview: a link to #label jumps to the label; tapping the label marker jumps back to the link
+pv.addEventListener('click', e => {
+  if (!e.target.closest) return;
+  const mark = e.target.closest('.anchor-mark');
+  if (mark) {
+    e.preventDefault();
+    const id = mark.dataset.anchor;
+    const prev = lastLinkFrom.get(id);
+    const link = prev && pvBody.contains(prev) ? prev : pvFindLinks(id)[0];
+    if (link) pvJumpTo(link); else toast('No link points to "' + id + '"');
+    return;
+  }
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = hrefId(a.getAttribute('href'));
+  const target = id && pvFindTarget(id);
+  if (!target) { toast('Label "' + id + '" not found'); return; }
+  lastLinkFrom.set(target.dataset && target.dataset.anchor || id, a);
+  pvJumpTo(target);
+});
+pv.addEventListener('change', e => {
+  const box = e.target;
+  if (!box.matches || !box.matches('input[type="checkbox"]') || box._k === undefined) return;
+  const blk = box.closest('.blk'); if (!blk) return;
+  const lines = ta.value.split('\n');
+  let k = -1;
+  for (let i = blk._line; i < blk._line + blk._n; i++) {
+    if (TASK_RE.test(lines[i] || '') && ++k === box._k) {
+      lines[i] = lines[i].replace(TASK_RE, (m, pre) => pre + (box.checked ? '[x]' : '[ ]'));
+      ta.value = lines.join('\n');
+      st.rendered = ta.value;
+      setDirty(true);
+      return;
+    }
+  }
+});
+
+// TOC: tap -> Preview, double-tap -> Edit
+let tocTimer = 0, tocBtn = null;
+tocEl.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button');
+  if (!b || b._line === undefined) return;
+  if (tocTimer && tocBtn === b) { clearTimeout(tocTimer); tocTimer = 0; goEdit(b._line); return; }
+  clearTimeout(tocTimer); tocBtn = b;
+  tocTimer = setTimeout(() => { tocTimer = 0; goPreview(b._line); }, 300);
+});
+
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b && b.dataset.view !== st.view) show(b.dataset.view);
+});
+
+ta.addEventListener('input', () => { if (!st.dirty) setDirty(true); else saveDraftSoon(); });
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveDraft(); });
+addEventListener('pagehide', saveDraft);
+
+/* ---------------------------------------------------------- recent files */
+// Each entry: {name, ts, text (snapshot, may be null), handle (when the browser gives one)}
+const MAX_RECENTS = 20;
+let recents = [];
+async function loadRecents() {
+  let r = await idbGet('recents');
+  if (!Array.isArray(r)) { try { r = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { r = []; } }
+  recents = Array.isArray(r) ? r : [];
+}
+async function addRecent(name, text, handle) {
+  const keep = [];
+  for (const r of recents) {
+    let same = r.name === name;
+    if (same && handle && r.handle && r.handle.isSameEntry) { try { same = await r.handle.isSameEntry(handle); } catch (e) {} }
+    if (!same) keep.push(r);
+  }
+  recents = [{ name, ts: Date.now(), text: text.length <= 1048576 ? text : null, handle: handle || null }, ...keep].slice(0, MAX_RECENTS);
+  idbSet('recents', recents);
+  // the fallback copy shares limited storage with the draft, so only the newest snapshots keep their text
+  let budget = 1500000;
+  const plain = recents.map(r => { const keepText = r.text != null && (budget -= r.text.length) >= 0; return { name: r.name, ts: r.ts, text: keepText ? r.text : null }; });
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(plain)); }
+  catch (e) { try { localStorage.setItem(RECENT_KEY, JSON.stringify(plain.map(r => ({ ...r, text: null })))); } catch (e2) {} }
+}
+function renderRecents() {
+  const box = $('recent');
+  const list = recents.filter(r => r.name !== st.name && (r.handle || r.text != null));
+  box.replaceChildren();
+  box.hidden = !list.length;
+  if (!list.length) return;
+  const lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = 'Recent'; box.appendChild(lbl);
+  for (const r of list) {
+    const b = document.createElement('button'); b.setAttribute('role', 'menuitem');
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg>';
+    const sp = document.createElement('span'); sp.textContent = r.name; b.appendChild(sp);
+    b._recent = r; box.appendChild(b);
+  }
+  // show as many as fit on screen without pushing the file operations out of view
+  while (menu.scrollHeight > menu.clientHeight + 1 && box.lastElementChild && box.lastElementChild !== lbl) box.lastElementChild.remove();
+  if (box.lastElementChild === lbl) { box.replaceChildren(); box.hidden = true; }
+}
+async function openRecent(r) {
+  if (!await confirmDiscard('open "' + r.name + '"')) return;
+  if (r.handle) {
+    try {
+      if (r.handle.queryPermission && await r.handle.queryPermission({ mode: 'read' }) !== 'granted') await r.handle.requestPermission({ mode: 'read' });
+      await readFile(await r.handle.getFile(), r.handle);
+      return;
+    } catch (e) { if (isAbort(e)) return; console.warn(e); }
+  }
+  if (r.text == null) { toast('Could not open ' + r.name + ' – use Open… instead'); return; }
+  openDoc(r.text, r.name, null);
+  addRecent(r.name, r.text, null);
+  toast('Opened the last saved copy of ' + r.name);
+}
+
+/* ------------------------------------------------------------- file menu */
+function openMenu(open) {
+  menu.hidden = scrim.hidden = !open;
+  if (open) renderRecents();          // after showing, so it can measure what fits
+  menuBtn.setAttribute('aria-expanded', open);
+}
+menuBtn.addEventListener('click', () => openMenu(menu.hidden));
+scrim.addEventListener('click', () => openMenu(false));
+menu.addEventListener('click', e => {
+  const rb = e.target.closest('#recent button');
+  if (rb && rb._recent) { openMenu(false); openRecent(rb._recent).catch(err => { console.error(err); toast('Could not open file'); }); return; }
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  openMenu(false);
+  actions[b.dataset.act]().catch(err => { console.error(err); toast('Something went wrong: ' + (err && err.message || err)); });
+});
+
+function setDoc(text, name, handle) {
+  ta.value = String(text).replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  st.name = name || DEFAULT_NAME; st.handle = handle || null; st.rendered = null; st.line = 0;
+  idbSet('handle', st.handle);
+  try { ta.setSelectionRange(0, 0); } catch (e) {}
+  show(st.view, true);
+  setDirty(false); saveDraft();
+}
+
+// a file that was just opened starts on its table of contents (or Preview when it has no headers)
+function openDoc(text, name, handle) {
+  setDoc(text, name, handle);
+  render();
+  show(st.headings.some(h => h.level <= 3) ? 'toc' : 'preview', true);
+}
+
+async function readFile(file, handle) {
+  if (file.size > 20 * 1024 * 1024) { toast('That file is too large to edit here'); return; }
+  openDoc(await file.text(), file.name, handle);
+  addRecent(st.name, ta.value, handle);
+  toast('Opened ' + file.name);
+}
+
+function suggestedName() {
+  if (st.name !== DEFAULT_NAME) return st.name;
+  render();
+  const h = st.headings[0];
+  const base = h ? h.text.replace(/[\\/:*?"<>|#]+/g, ' ').trim().replace(/\s+/g, '-').slice(0, 60) : '';
+  return (base || 'untitled') + '.md';
+}
+
+async function writeHandle(handle) {
+  if (handle.queryPermission && await handle.queryPermission({ mode: 'readwrite' }) !== 'granted') {
+    if (await handle.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new DOMException('Permission denied', 'NotAllowedError');
+  }
+  const w = await handle.createWritable();
+  await w.write(ta.value);
+  await w.close();
+}
+
+function download(name) {
+  const url = URL.createObjectURL(new Blob([ta.value], { type: 'text/markdown' }));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+const actions = {
+  async new() {
+    if (!await confirmDiscard('start a new file')) return;
+    st.view = 'edit';
+    setDoc('', DEFAULT_NAME, null);
+    ta.focus();
+  },
+
+  async open() {
+    if (!await confirmDiscard('open another file')) return;
+    if (window.showOpenFilePicker) {
+      try {
+        const [h] = await showOpenFilePicker({ multiple: false });
+        await readFile(await h.getFile(), h);
+        return;
+      } catch (e) { if (isAbort(e)) return; console.warn(e); }
+    }
+    const inp = $('filePick'); inp.value = ''; inp.click();
+  },
+
+  async save() {
+    if (st.handle) {
+      try { await writeHandle(st.handle); setDirty(false); addRecent(st.name, ta.value, st.handle); toast('Saved ' + st.name); return; }
+      catch (e) { if (isAbort(e)) return; console.warn(e); toast('Could not write to the original location – choose where to save'); }
+    }
+    return actions.saveas();
+  },
+
+  async saveas() {
+    const name = suggestedName();
+    if (window.showSaveFilePicker) {
+      let h;
+      try {
+        try { h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'] } }] }); }
+        catch (e) { if (e.name !== 'TypeError') throw e; h = await showSaveFilePicker({ suggestedName: name }); }
+        await writeHandle(h);
+        st.handle = h; st.name = h.name; idbSet('handle', h);
+        setDirty(false); saveDraft(); addRecent(st.name, ta.value, h); toast('Saved ' + st.name);
+        return;
+      } catch (e) { if (isAbort(e)) return; console.warn(e); }
+    }
+    download(name);
+    st.name = name; setDirty(false); addRecent(name, ta.value, null);
+    toast('Saved a copy to Downloads (saving in place is not supported in this browser mode)', 4200);
+  },
+
+  async install() {
+    if (!installEvt) return;
+    installEvt.prompt(); await installEvt.userChoice; installEvt = null;
+    menu.querySelector('[data-act="install"]').hidden = true;
+  },
+};
+
+$('filePick').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) readFile(f, null).catch(err => toast('Could not read file: ' + err.message));
+});
+
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); actions.save().catch(console.error); }
+  if (e.key === 'Escape' && !menu.hidden) openMenu(false);
+});
+
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; menu.querySelector('[data-act="install"]').hidden = false; });
+addEventListener('appinstalled', () => { installEvt = null; menu.querySelector('[data-act="install"]').hidden = true; });
+
+/* ---------------------------------------------------------------- startup */
+async function receiveShared() {
+  // a file shared to the installed app arrives through the service worker (see sw.js)
+  if (!/[?&]shared=1/.test(location.search)) return;
+  history.replaceState(null, '', location.pathname);
+  try {
+    const cache = await caches.open('mded-share');
+    const res = await cache.match('shared-file');
+    if (!res) return;
+    const name = decodeURIComponent(res.headers.get('X-File-Name') || '') || DEFAULT_NAME;
+    const text = await res.text();
+    await cache.delete('shared-file');
+    if (!await confirmDiscard('open the shared file')) return;
+    openDoc(text, name, null); setDirty(true);
+    toast('Received ' + name);
+  } catch (e) { console.warn(e); }
+}
+
+(async function init() {
+  const d = loadDraft();
+  if (d && typeof d.text === 'string') {
+    ta.value = d.text; st.name = d.name || DEFAULT_NAME; st.dirty = !!d.dirty; st.line = d.line || 0;
+    try { ta.setSelectionRange(d.sel || 0, d.sel || 0); } catch (e) {}
+    const view = ['edit', 'preview', 'toc'].includes(d.view) ? d.view : 'edit';
+    show(view, true);
+    if (view === 'edit' && d.edScroll) ta.scrollTop = d.edScroll;
+    if (d.hasHandle) idbGet('handle').then(h => { if (h && !st.handle) { st.handle = h; updateUi(); } });
+  }
+  updateUi();
+  loadRecents();
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker not registered', e));
+  }
+  if ('launchQueue' in window) {
+    launchQueue.setConsumer(async p => {
+      if (!p.files || !p.files.length) return;
+      if (!await confirmDiscard('open this file')) return;
+      const h = p.files[0]; readFile(await h.getFile(), h);
+    });
+  }
+  receiveShared();
+})();
+
+})();
+
 </script>
 </body>
 </html>

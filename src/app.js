@@ -99,12 +99,13 @@ function setDirty(d) { st.dirty = d; updateUi(); saveDraftSoon(); }
 
 /* ------------------------------------------------------------ lazy libs */
 const libs = {};
+// Only success is remembered: after a failure the next render tries again.
 function loadLib(id) {
-  if (id in libs) return libs[id];
+  if (libs[id]) return true;
   const el = $(id);
-  try { (0, eval)(el.textContent); libs[id] = true; el.remove(); }
-  catch (e) { console.error('Failed to load ' + id, e); libs[id] = false; }
-  return libs[id];
+  if (!el) { console.error('Library ' + id + ' is missing from the page'); return false; }
+  try { (0, eval)(el.textContent); libs[id] = true; el.remove(); return true; }
+  catch (e) { console.error('Failed to load ' + id, e); return false; }
 }
 function loadKatex() {
   if (!loadLib('lib-katex')) return false;
@@ -238,7 +239,7 @@ async function renderDiagrams(boxes) {
   }
   for (const box of boxes) {
     box.classList.remove('wait');
-    if (!ok) { box.classList.add('err'); box.textContent = 'Diagram support failed to load.\n\n' + box._src; continue; }
+    if (!ok) { box.classList.add('err', 'retry'); box.textContent = 'Diagram support failed to load – tap to try again.\n\n' + box._src; continue; }
     const id = 'mmd' + (++mermaidSeq);
     try {
       const { svg } = await mermaid.render(id, box._src);
@@ -481,6 +482,14 @@ function pvJumpTo(el) {
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   saveDraftSoon();
 }
+
+// Preview: tap a diagram that failed to load to try again
+pv.addEventListener('click', e => {
+  const box = e.target.closest && e.target.closest('.mmd.retry');
+  if (!box) return;
+  box.className = 'mmd wait'; box.textContent = 'Rendering diagram…';
+  setTimeout(() => renderDiagrams([box]), 30);
+});
 
 // Preview: a link to #label jumps to the label; tapping the label marker jumps back to the link
 pv.addEventListener('click', e => {
